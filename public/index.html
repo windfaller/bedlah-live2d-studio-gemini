@@ -358,6 +358,16 @@
       #mobile-bar { display: flex !important; }
     }
   </style>
+<style>
+    .stock-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .stock-grid button{aspect-ratio:1;border-radius:9999px;border:2px solid rgba(255,255,255,.18);cursor:pointer;position:relative;padding:0}
+    .stock-grid button[aria-pressed="true"]{border-color:#f1d39b;box-shadow:0 0 0 2px rgba(241,211,155,.35)}
+    .stock-grid button:focus-visible,.stock-styles button:focus-visible{outline:2px solid #f1d39b;outline-offset:2px}
+    .stock-grid button[data-stock="none"]{background:repeating-linear-gradient(45deg,#3a3036,#3a3036 4px,#6a5560 4px,#6a5560 6px)}
+    .stock-styles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .stock-styles button{font-size:12px;padding:6px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#d6c9bf;cursor:pointer}
+    .stock-styles button[aria-pressed="true"]{background:rgba(232,86,117,.22);border-color:#e85675;color:#fff}
+  </style>
 </head>
 <body>
   <div id="app" class="flex h-full w-full overflow-hidden relative">
@@ -724,6 +734,27 @@
             </div>
           </section>
 
+          <!-- Stockings -->
+          <section>
+            <div class="text-[11px] font-semibold tracking-wider text-[#d5a967] uppercase mb-1.5 flex justify-between">
+              <span>絲襪穿搭 (HOSIERY)</span>
+              <span id="stock-name" class="normal-case text-[#f1d39b] font-normal">經典黑・薄透絲襪</span>
+            </div>
+            <div id="stock-swatches" class="stock-grid" role="group" aria-label="絲襪顏色"></div>
+            <div id="stock-styles" class="stock-styles" role="group" aria-label="絲襪款式"></div>
+            <div class="mt-2">
+              <div class="flex justify-between text-[12px] mb-0.5">
+                <label for="sl-stockOpa" class="text-[#d6c9bf]">絲襪濃度（透膚↔不透光）</label>
+                <span id="val-stockOpa" class="font-mono text-[#f1d39b]">0.62</span>
+              </div>
+              <input id="sl-stockOpa" class="rig-slider" type="range" min="0.2" max="0.95" step="0.01" value="0.62" />
+            </div>
+            <label class="toggle-row mt-2">
+              <span class="text-[12.5px]">換裝時自動搭配絲襪 <span class="text-[11px] text-[#a59790]">(每套造型推薦配色)</span></span>
+              <input id="stock-auto" type="checkbox" class="toggle-switch" checked />
+            </label>
+          </section>
+
           <!-- Accessories -->
           <section>
             <div class="text-[11px] font-semibold tracking-wider text-[#d5a967] uppercase mb-1.5">
@@ -1042,6 +1073,37 @@
     };
     const OUTFIT_ORDER = Object.keys(OUTFIT_META);
 
+    // =========================================================================
+    // STOCKING / HOSIERY WARDROBE
+    // =========================================================================
+    const STOCK_COLORS = {
+      none:   { name: '不穿（裸腿）', rgb: null,            hex: 'transparent' },
+      nude:   { name: '膚色',         rgb: [222, 172, 142], hex: '#deac8e' },
+      black:  { name: '經典黑',       rgb: [26, 24, 30],    hex: '#1a181e' },
+      white:  { name: '純白',         rgb: [246, 244, 248], hex: '#f6f4f8' },
+      red:    { name: '豔紅',         rgb: [208, 26, 52],   hex: '#d01a34' },
+      wine:   { name: '酒紅',         rgb: [116, 22, 48],   hex: '#741630' },
+      pink:   { name: '櫻粉',         rgb: [244, 148, 182], hex: '#f494b6' },
+      purple: { name: '紫羅蘭',       rgb: [124, 62, 172],  hex: '#7c3eac' },
+      navy:   { name: '寶藍',         rgb: [32, 62, 152],   hex: '#203e98' },
+      cyan:   { name: '冰藍',         rgb: [92, 212, 240],  hex: '#5cd4f0' },
+      teal:   { name: '孔雀綠',       rgb: [22, 142, 132],  hex: '#168e84' },
+      gold:   { name: '香檳金',       rgb: [228, 192, 122], hex: '#e4c07a' },
+      silver: { name: '銀灰',         rgb: [172, 178, 192], hex: '#acb2c0' },
+      brown:  { name: '咖啡',         rgb: [112, 72, 54],   hex: '#704836' },
+    };
+    const STOCK_STYLES = ['薄透絲襪', '不透光厚襪', '菱格網襪', '條紋長襪'];
+    // Recommended hosiery per outfit: [color, style, opacity]
+    const STOCK_PAIRING = {
+      ol_secretary: ['black', 0, 0.62],   stewardess: ['nude', 0, 0.50],     nurse_angel: ['white', 0, 0.66],
+      officer_epaulet: ['black', 1, 0.9], casino_bunny: ['black', 2, 0.8],   french_maid: ['white', 3, 0.9],
+      bridal_veil: ['white', 0, 0.55],    academy_pleat: ['navy', 1, 0.9],   evening_diva: ['gold', 0, 0.56],
+      resort_denim: ['nude', 0, 0.40],    french_lace: ['pink', 2, 0.8],     cyber_valkyrie: ['cyan', 2, 0.8],
+      kimono_oiran: ['white', 0, 0.62],   qipao_siren: ['black', 0, 0.70],   moonlight: ['silver', 0, 0.58],
+      amethyst: ['purple', 0, 0.66],      gold_empress: ['gold', 0, 0.62],   peacock: ['teal', 0, 0.64],
+      crimson: ['black', 2, 0.8],
+    };
+
     const FRONT_DIAMONDS = [
       [0.455, 0.295, 0.95], [0.495, 0.285, 0.8], [0.530, 0.305, 1.1],
       [0.570, 0.295, 0.85], [0.605, 0.285, 0.95], [0.558, 0.335, 1.15],
@@ -1241,6 +1303,8 @@
         breath: 0.2,
       },
 
+      stock: { color: 'black', style: 0, opa: 0.62, auto: true },
+
       acc: {
         veil: false, tikka: false, ribbons: false,
         diamonds: true, fanProp: false, anklets: true, petals: true,
@@ -1349,6 +1413,10 @@
         uniform float u_maskTorso;
         uniform float u_maskSkirt;
         uniform float u_maskBackHair;
+        uniform float u_stockOn;
+        uniform vec3 u_stockCol;
+        uniform float u_stockOpa;
+        uniform int u_stockStyle;
         out vec4 outColor;
 
         void main() {
@@ -1474,6 +1542,42 @@
             }
           }
 
+          // Stockings: tint skin-toned pixels of the legs (thigh through ankle) with a sheer/opaque/net/stripe hosiery layer
+          if (u_isHeadPass == 0 && u_stockOn > 0.5) {
+            float smx = max(rgb.r, max(rgb.g, rgb.b));
+            float smn = min(rgb.r, min(rgb.g, rgb.b));
+            float ssat = smx > 0.001 ? (smx - smn) / smx : 0.0;
+            float skinM = smoothstep(0.38, 0.52, rgb.r) * step(rgb.b * 0.98, rgb.g) * step(rgb.g, rgb.r + 0.01)
+                        * smoothstep(0.07, 0.15, ssat) * (1.0 - smoothstep(0.50, 0.62, ssat));
+            float centerBand = smoothstep(0.24, 0.30, v_uv.x) * (1.0 - smoothstep(0.72, 0.78, v_uv.x));
+            float zone = smoothstep(0.50, 0.56, v_uv.y) * max(centerBand, smoothstep(0.62, 0.68, v_uv.y));
+            float m = skinM * zone;
+            if (m > 0.004) {
+              float slum = dot(rgb, vec3(0.3, 0.59, 0.11));
+              vec3 hose = u_stockCol * (0.16 + 0.92 * slum);
+              float dens = u_stockOpa + (1.0 - slum) * 0.16;
+              if (u_stockStyle == 2) {
+                vec2 np = v_uv * vec2(468.0, 832.0) / 3.6;
+                float l1 = abs(fract(np.x + np.y) - 0.5);
+                float l2 = abs(fract(np.x - np.y) - 0.5);
+                float line = max(smoothstep(0.34, 0.48, l1), smoothstep(0.34, 0.48, l2));
+                dens = 0.10 + 0.82 * line;
+              } else if (u_stockStyle == 3) {
+                float st = step(0.5, fract(v_uv.y * 46.0));
+                hose = mix(hose, mix(vec3(0.96), u_stockCol, 0.12) * (0.55 + 0.6 * slum), st);
+                dens = 0.93;
+              } else if (u_stockStyle == 1) {
+                dens = 0.94;
+              }
+              dens = clamp(dens, 0.0, 0.97);
+              // soft top band (garter hem) around upper thigh
+              float hem = smoothstep(0.545, 0.552, v_uv.y) * (1.0 - smoothstep(0.562, 0.572, v_uv.y));
+              rgb = mix(rgb, hose, m * dens);
+              rgb += vec3(1.0, 0.97, 0.94) * pow(slum, 3.0) * 0.22 * m * (u_stockStyle == 2 ? 0.3 : 1.0);
+              rgb = mix(rgb, u_stockCol * 0.75, hem * m * 0.35);
+            }
+          }
+
           if (u_isHeadPass == 0 && u_silkGlow > 0.01) {
             float band = sin((v_uv.y * 9.0 - v_uv.x * 4.5) + u_time * 1.1) * 0.5 + 0.5;
             float sheen = pow(band, 7.0) * u_silkGlow * 0.11 * smoothstep(0.22, 0.35, v_uv.y);
@@ -1527,6 +1631,10 @@
         maskTorso: gl.getUniformLocation(glProgram, 'u_maskTorso'),
         maskSkirt: gl.getUniformLocation(glProgram, 'u_maskSkirt'),
         maskBackHair: gl.getUniformLocation(glProgram, 'u_maskBackHair'),
+        stockOn: gl.getUniformLocation(glProgram, 'u_stockOn'),
+        stockCol: gl.getUniformLocation(glProgram, 'u_stockCol'),
+        stockOpa: gl.getUniformLocation(glProgram, 'u_stockOpa'),
+        stockStyle: gl.getUniformLocation(glProgram, 'u_stockStyle'),
       };
 
       gl.enable(gl.BLEND);
@@ -2628,6 +2736,13 @@
         gl.uniform1i(glUniforms.tex, 0);
         gl.uniform1i(glUniforms.tintMode, needTint);
         gl.uniform1f(glUniforms.silkGlow, state.params.silkGlow);
+        {
+          const sc = STOCK_COLORS[state.stock.color];
+          gl.uniform1f(glUniforms.stockOn, sc && sc.rgb ? 1.0 : 0.0);
+          if (sc && sc.rgb) gl.uniform3f(glUniforms.stockCol, sc.rgb[0] / 255, sc.rgb[1] / 255, sc.rgb[2] / 255);
+          gl.uniform1f(glUniforms.stockOpa, state.stock.opa);
+          gl.uniform1i(glUniforms.stockStyle, state.stock.style);
+        }
         gl.uniform1f(glUniforms.time, t);
         gl.uniform1f(glUniforms.maskTorso, state.layers.torso ? 1.0 : 0.0);
         gl.uniform1f(glUniforms.maskSkirt, state.layers.skirt ? 1.0 : 0.0);
@@ -2744,7 +2859,30 @@
         counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${OUTFIT_ORDER.length} 套獨立造型`;
       }
       state.phys.bounceVY = -0.08;
+      if (state.stock && state.stock.auto && STOCK_PAIRING[outfitKey]) {
+        const [c, st, o] = STOCK_PAIRING[outfitKey];
+        applyStocking(c, st, o, true);
+      }
       updateStageStatus();
+    }
+
+    function applyStocking(color, style, opa, keepAuto) {
+      if (color != null) state.stock.color = color;
+      if (style != null) state.stock.style = style;
+      if (opa != null) state.stock.opa = opa;
+      if (!keepAuto) {
+        state.stock.auto = false;
+        const a = document.getElementById('stock-auto');
+        if (a) a.checked = false;
+      }
+      document.querySelectorAll('#stock-swatches button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.stock === state.stock.color)));
+      document.querySelectorAll('#stock-styles button').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.style) === state.stock.style)));
+      const sl = document.getElementById('sl-stockOpa');
+      if (sl) sl.value = state.stock.opa;
+      const ov = document.getElementById('val-stockOpa');
+      if (ov) ov.textContent = Number(state.stock.opa).toFixed(2);
+      const nm = document.getElementById('stock-name');
+      if (nm) nm.textContent = state.stock.color === 'none' ? '裸腿' : `${STOCK_COLORS[state.stock.color].name}・${STOCK_STYLES[state.stock.style]}`;
     }
 
     function setPose(poseKey) {
@@ -3086,6 +3224,40 @@
     bindUI();
     updateStageStatus();
     requestAnimationFrame(stepSimulation);
-  </script>
+  
+    // ---- Stocking UI wiring
+    (function initStockingUI() {
+      const sw = document.getElementById('stock-swatches');
+      const st = document.getElementById('stock-styles');
+      if (!sw || !st) return;
+      for (const [id, c] of Object.entries(STOCK_COLORS)) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.dataset.stock = id; b.title = c.name; b.setAttribute('aria-label', c.name);
+        b.setAttribute('aria-pressed', 'false');
+        if (id !== 'none') b.style.background = c.hex;
+        b.addEventListener('click', () => applyStocking(id, null, null, false));
+        sw.appendChild(b);
+      }
+      STOCK_STYLES.forEach((n, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.dataset.style = i; b.textContent = n; b.setAttribute('aria-pressed', 'false');
+        b.addEventListener('click', () => {
+          const preset = [0.62, 0.94, 0.8, 0.94][i];
+          applyStocking(state.stock.color === 'none' ? 'black' : null, i, preset, false);
+        });
+        st.appendChild(b);
+      });
+      document.getElementById('sl-stockOpa').addEventListener('input', e => applyStocking(null, null, Number(e.target.value), false));
+      document.getElementById('stock-auto').addEventListener('change', e => {
+        state.stock.auto = e.target.checked;
+        if (state.stock.auto && STOCK_PAIRING[state.outfit]) {
+          const [c, s2, o] = STOCK_PAIRING[state.outfit];
+          applyStocking(c, s2, o, true);
+        }
+      });
+      const p = STOCK_PAIRING[state.outfit];
+      if (p) applyStocking(p[0], p[1], p[2], true); else applyStocking(null, null, null, true);
+    })();
+</script>
 </body>
 </html>
