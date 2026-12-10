@@ -740,6 +740,10 @@
               <span>絲襪穿搭 (HOSIERY)</span>
               <span id="stock-name" class="normal-case text-[#f1d39b] font-normal">經典黑・薄透絲襪</span>
             </div>
+            <label class="toggle-row mb-2">
+              <span class="text-[12.5px] font-semibold">穿著絲襪 <span class="text-[11px] text-[#a59790] font-normal">(關閉＝裸腿)</span></span>
+              <input id="stock-enable" type="checkbox" class="toggle-switch" checked />
+            </label>
             <div id="stock-swatches" class="stock-grid" role="group" aria-label="絲襪顏色"></div>
             <div id="stock-styles" class="stock-styles" role="group" aria-label="絲襪款式"></div>
             <div class="mt-2">
@@ -1303,7 +1307,7 @@
         breath: 0.2,
       },
 
-      stock: { color: 'black', style: 0, opa: 0.62, auto: true },
+      stock: { color: 'black', style: 0, opa: 0.62, auto: true, enabled: true },
 
       acc: {
         veil: false, tikka: false, ribbons: false,
@@ -2738,7 +2742,7 @@
         gl.uniform1f(glUniforms.silkGlow, state.params.silkGlow);
         {
           const sc = STOCK_COLORS[state.stock.color];
-          gl.uniform1f(glUniforms.stockOn, sc && sc.rgb ? 1.0 : 0.0);
+          gl.uniform1f(glUniforms.stockOn, (state.stock.enabled && sc && sc.rgb) ? 1.0 : 0.0);
           if (sc && sc.rgb) gl.uniform3f(glUniforms.stockCol, sc.rgb[0] / 255, sc.rgb[1] / 255, sc.rgb[2] / 255);
           gl.uniform1f(glUniforms.stockOpa, state.stock.opa);
           gl.uniform1i(glUniforms.stockStyle, state.stock.style);
@@ -2866,7 +2870,18 @@
       updateStageStatus();
     }
 
+    function setStockEnabled(on) {
+      state.stock.enabled = !!on;
+      const e = document.getElementById('stock-enable');
+      if (e) e.checked = !!on;
+      const g = document.getElementById('stock-swatches'), y = document.getElementById('stock-styles');
+      [g, y].forEach(el => { if (el) { el.style.opacity = on ? '1' : '0.4'; } });
+      const nm = document.getElementById('stock-name');
+      if (nm) nm.textContent = (on && state.stock.color !== 'none') ? `${STOCK_COLORS[state.stock.color].name}・${STOCK_STYLES[state.stock.style]}` : '裸腿';
+    }
+
     function applyStocking(color, style, opa, keepAuto) {
+      if (!keepAuto) setStockEnabled(true);
       if (color != null) state.stock.color = color;
       if (style != null) state.stock.style = style;
       if (opa != null) state.stock.opa = opa;
@@ -2882,7 +2897,7 @@
       const ov = document.getElementById('val-stockOpa');
       if (ov) ov.textContent = Number(state.stock.opa).toFixed(2);
       const nm = document.getElementById('stock-name');
-      if (nm) nm.textContent = state.stock.color === 'none' ? '裸腿' : `${STOCK_COLORS[state.stock.color].name}・${STOCK_STYLES[state.stock.style]}`;
+      if (nm) nm.textContent = (!state.stock.enabled || state.stock.color === 'none') ? '裸腿' : `${STOCK_COLORS[state.stock.color].name}・${STOCK_STYLES[state.stock.style]}`;
     }
 
     function setPose(poseKey) {
@@ -3247,6 +3262,7 @@
         });
         st.appendChild(b);
       });
+      document.getElementById('stock-enable').addEventListener('change', e => setStockEnabled(e.target.checked));
       document.getElementById('sl-stockOpa').addEventListener('input', e => applyStocking(null, null, Number(e.target.value), false));
       document.getElementById('stock-auto').addEventListener('change', e => {
         state.stock.auto = e.target.checked;
