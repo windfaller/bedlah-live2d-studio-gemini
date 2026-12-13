@@ -367,6 +367,11 @@
     .stock-styles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
     .stock-styles button{font-size:12px;padding:6px 4px;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#d6c9bf;cursor:pointer}
     .stock-styles button[aria-pressed="true"]{background:rgba(232,86,117,.22);border-color:#e85675;color:#fff}
+    .rope-tones{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:4px 0 6px}
+    .rope-tones button{font-size:11px;padding:4px 3px;border-radius:7px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04);color:#d6c9bf;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+    .rope-tones button[aria-pressed="true"]{background:rgba(213,169,103,.22);border-color:#f1d39b;color:#fff}
+    .rope-tones button:focus-visible{outline:2px solid #f1d39b;outline-offset:2px}
+    .rope-dot{width:8px;height:8px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);flex-shrink:0}
   </style>
 </head>
 <body>
@@ -782,6 +787,16 @@
             </div>
             <div class="space-y-1.5" id="acc-list">
               <label class="toggle-row">
+                <span class="text-[12.5px] font-semibold text-[#f7e7d4]">頸胸臂編織縛繩 <span class="text-[11px] text-[#a59790] font-normal">(頸部延胸口至雙臂)</span></span>
+                <input id="acc-rope-chk" type="checkbox" class="toggle-switch" data-acc="rope" checked />
+              </label>
+              <div id="rope-tones" class="rope-tones" role="group" aria-label="繩飾材質配色">
+                <button type="button" data-rope-tone="hemp" aria-pressed="true"><span class="rope-dot" style="background:#c99b68"></span>麻繩</button>
+                <button type="button" data-rope-tone="crimson" aria-pressed="false"><span class="rope-dot" style="background:#c9243f"></span>緋紅</button>
+                <button type="button" data-rope-tone="obsidian" aria-pressed="false"><span class="rope-dot" style="background:#35303d"></span>玄黑</button>
+                <button type="button" data-rope-tone="theme" aria-pressed="false"><span class="rope-dot" style="background:linear-gradient(135deg,#f1d39b,#e85675)"></span>隨服飾</button>
+              </div>
+              <label class="toggle-row">
                 <span class="text-[12.5px]">輕紗鑲鑽面紗 <span class="text-[11px] text-[#a59790]">(跟隨獨立頭層擺動)</span></span>
                 <input type="checkbox" class="toggle-switch" data-acc="veil" />
               </label>
@@ -1191,6 +1206,16 @@
         ankles: [[366, 1138], [438, 1168]],
         diamonds: FRONT_DIAMONDS,
         hairZone: 'classic',
+        rope: {
+          chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
+          neck: [[352, 289], [378, 297], [402, 289]],
+          clav: [392, 340], cleav: [414, 392], under: [415, 434],
+          topL: [356, 348], outerL: [328, 386], botL: [358, 434],
+          topR: [442, 346], outerR: [466, 384], botR: [454, 430],
+          armL: [[284, 398], [247, 381]], armR: [[482, 398], [514, 385]],
+          cTopL: [336, 358], cBotL: [305, 404],
+          cTopR: [446, 358], cBotR: [476, 402],
+        },
       },
       side: {
         name: '側面・踏步執扇舞姿',
@@ -1214,6 +1239,16 @@
         ankles: [[286, 1138], [534, 1152]],
         diamonds: SIDE_DIAMONDS,
         hairZone: 'side',
+        rope: {
+          chinJaw: [[384, 205], [384, 248], [404, 270], [425, 279], [442, 268], [454, 248], [454, 205]],
+          neck: [[372, 287], [401, 295], [419, 288]],
+          clav: [420, 343], cleav: [456, 390], under: [455, 432],
+          topL: [388, 348], outerL: [364, 388], botL: [396, 434],
+          topR: [470, 354], outerR: [488, 388], botR: [480, 428],
+          armL: [[322, 412], [283, 395]], armR: [[492, 398], [525, 403]],
+          cTopL: [366, 366], cBotL: [340, 412],
+          cTopR: [462, 368], cBotR: [490, 404],
+        },
       },
       fan: {
         name: '正面・執扇揚臂魅舞',
@@ -1237,6 +1272,16 @@
         ankles: [[366, 1138], [438, 1168]],
         diamonds: FRONT_DIAMONDS,
         hairZone: 'fan',
+        rope: {
+          chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
+          neck: [[352, 289], [378, 297], [402, 289]],
+          clav: [392, 340], cleav: [414, 392], under: [415, 434],
+          topL: [356, 348], outerL: [328, 386], botL: [358, 434],
+          topR: [442, 346], outerR: [465, 380], botR: [454, 430],
+          armL: [[292, 402], [255, 389]], armR: [[478, 292], [503, 322]],
+          cTopL: [338, 364], cBotL: [308, 404],
+          cTopR: [442, 322], cBotR: [476, 352],
+        },
       },
       veil: {
         name: '正面・雙手舉紗霓裳',
@@ -1260,6 +1305,16 @@
         ankles: [[366, 1138], [438, 1168]],
         diamonds: FRONT_DIAMONDS,
         hairZone: 'veil',
+        rope: {
+          chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
+          neck: [[352, 289], [378, 297], [402, 289]],
+          clav: [392, 340], cleav: [414, 392], under: [415, 434],
+          topL: [356, 348], outerL: [328, 380], botL: [358, 432],
+          topR: [442, 346], outerR: [466, 380], botR: [454, 430],
+          armL: [[284, 294], [260, 326]], armR: [[486, 294], [510, 326]],
+          cTopL: [334, 320], cBotL: [294, 356],
+          cTopR: [446, 320], cBotR: [488, 356],
+        },
       },
       back: {
         name: '背側面・香肩回眸背影',
@@ -1283,6 +1338,18 @@
         ankles: [[346, 1152], [434, 1118]],
         diamonds: BACK_DIAMONDS,
         hairZone: 'back',
+        rope: {
+          isBack: true,
+          chinJaw: [[368, 205], [368, 246], [392, 268], [414, 276], [430, 266], [442, 246], [442, 205]],
+          neck: [[345, 289], [365, 294], [396, 289]],
+          clav: [356, 358], under: [354, 438],
+          outerL: [314, 386],
+          ribTopR: [414, 356], sideBustTop: [458, 380],
+          ribBotR: [412, 438], sideBustBot: [458, 422],
+          armL: [[312, 420], [276, 412]], armR: [[405, 409], [448, 398]],
+          cTopL: [328, 386], cBotL: [324, 432],
+          cTopR: [386, 380], cBotR: [384, 428],
+        },
       },
       hang: {
         name: '正面・雙手交叉垂吊姿',
@@ -1308,6 +1375,16 @@
         ankles: [[352, 1170], [406, 1158]],
         diamonds: HANG_DIAMONDS,
         hairZone: 'hang',
+        rope: {
+          chinJaw: [[348, 280], [348, 338], [364, 350], [380, 355], [396, 350], [412, 338], [412, 280]],
+          neck: [[355, 358], [380, 365], [405, 358]],
+          clav: [380, 405], cleav: [380, 452], under: [380, 492],
+          topL: [342, 412], outerL: [318, 452], botL: [340, 492],
+          topR: [418, 412], outerR: [442, 452], botR: [420, 492],
+          armL: [[325, 344], [282, 336]], armR: [[435, 344], [478, 336]],
+          cTopL: [348, 376], cBotL: [322, 402],
+          cTopR: [412, 376], cBotR: [438, 402],
+        },
       },
       atease: {
         name: '正面・雙手背後稍息姿',
@@ -1331,6 +1408,16 @@
         ankles: [[266, 1135], [458, 1130]],
         diamonds: ATEASE_DIAMONDS,
         hairZone: 'atease',
+        rope: {
+          chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
+          neck: [[352, 289], [379, 297], [402, 289]],
+          clav: [394, 340], cleav: [418, 390], under: [418, 434],
+          topL: [354, 348], outerL: [326, 386], botL: [358, 434],
+          topR: [446, 346], outerR: [470, 384], botR: [456, 430],
+          armL: [[284, 404], [244, 390]], armR: [[478, 402], [510, 390]],
+          cTopL: [336, 364], cBotL: [304, 408],
+          cTopR: [446, 364], cBotR: [478, 406],
+        },
       },
     };
 
@@ -1391,7 +1478,10 @@
 
       stock: { color: 'black', style: 0, opa: 0.62, auto: true, enabled: true },
 
+      ropeTone: 'hemp',
+
       acc: {
+        rope: true,
         veil: false, tikka: false, ribbons: false,
         diamonds: true, fanProp: false, anklets: true, petals: true,
       },
@@ -2343,6 +2433,252 @@
         };
         drawRibbon(slx, sly, -1);
         drawRibbon(srx, sry, 1);
+        ctx.restore();
+      }
+
+      // 1b. Neck-Chest-Arm Braided Rope Harness (頸胸臂編織縛繩)
+      if (state.acc.rope && rig.rope && state.layers.torso) {
+        const rp = rig.rope;
+        const ROPE_PALETTES = {
+          hemp:     { ink: '#2a170b', base: '#c69863', shade: '#7a5028', hi: '#f0d7ae' },
+          crimson:  { ink: '#2a0610', base: '#be223d', shade: '#6b0d20', hi: '#f7889c' },
+          obsidian: { ink: '#0c0a10', base: '#383342', shade: '#1c1922', hi: '#7d748d' },
+        };
+        let pal = ROPE_PALETTES[state.ropeTone];
+        if (!pal) {
+          const lum = (sr * 0.3 + sg * 0.59 + sb * 0.11);
+          const br = lum > 185 ? Math.round(sr * 0.78) : Math.min(240, sr + 26);
+          const bg = lum > 185 ? Math.round(sg * 0.76) : Math.min(240, sg + 22);
+          const bb = lum > 185 ? Math.round(sb * 0.76) : Math.min(240, sb + 24);
+          pal = {
+            ink: `rgb(${Math.round(br * 0.22)}, ${Math.round(bg * 0.20)}, ${Math.round(bb * 0.24)})`,
+            base: `rgb(${br}, ${bg}, ${bb})`,
+            shade: `rgb(${Math.round(br * 0.55)}, ${Math.round(bg * 0.52)}, ${Math.round(bb * 0.56)})`,
+            hi: `rgb(${Math.min(255, Math.round((br + gr) * 0.55 + 35))}, ${Math.min(255, Math.round((bg + gg) * 0.55 + 35))}, ${Math.min(255, Math.round((bb + gb) * 0.55 + 35))})`,
+          };
+        }
+
+        const sampleQuadBody = (p0, p1, p2, steps = 14, sagPx = 0) => {
+          const pts = [];
+          for (let i = 0; i <= steps; i++) {
+            const u = i / steps, inv = 1 - u;
+            const mx = inv * inv * p0[0] + 2 * inv * u * p1[0] + u * u * p2[0];
+            const my = inv * inv * p0[1] + 2 * inv * u * p1[1] + u * u * p2[1] + Math.sin(u * Math.PI) * sagPx;
+            pts.push(ptBody(mx, my));
+          }
+          return pts;
+        };
+
+        const strokePolyline = (pts) => {
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+          ctx.stroke();
+        };
+
+        const drawBraidedStrand = (pts, widthFactor = 1.0) => {
+          if (!pts || pts.length < 2) return;
+          const w = Math.max(2.0, 3.85 * s * widthFactor);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Soft skin-contact shadow
+          ctx.save();
+          ctx.translate(0, 1.35 * s);
+          ctx.strokeStyle = 'rgba(20, 8, 12, 0.34)';
+          ctx.lineWidth = w + 1.8 * s;
+          strokePolyline(pts);
+          ctx.restore();
+
+          // OVA dark ink outline
+          ctx.strokeStyle = pal.ink;
+          ctx.lineWidth = w + 1.65 * s;
+          strokePolyline(pts);
+
+          // Braided cord core
+          ctx.strokeStyle = pal.base;
+          ctx.lineWidth = w;
+          strokePolyline(pts);
+
+          // Diagonal 3-ply twisted grooves & cel fiber highlights
+          const pitch = Math.max(2.8, 4.1 * s * widthFactor);
+          const halfW = w * 0.46;
+          let carry = pitch * 0.5;
+          for (let i = 1; i < pts.length; i++) {
+            const x0 = pts[i - 1][0], y0 = pts[i - 1][1];
+            const dx = pts[i][0] - x0, dy = pts[i][1] - y0;
+            const segLen = Math.hypot(dx, dy);
+            if (segLen < 0.001) continue;
+            const tx = dx / segLen, ty = dy / segLen;
+            const nx = -ty, ny = tx;
+            let d = carry;
+            while (d <= segLen) {
+              const px = x0 + tx * d, py = y0 + ty * d;
+              ctx.strokeStyle = pal.shade;
+              ctx.lineWidth = Math.max(0.85, 1.15 * s * widthFactor);
+              ctx.beginPath();
+              ctx.moveTo(px - tx * halfW * 0.85 - nx * halfW, py - ty * halfW * 0.85 - ny * halfW);
+              ctx.lineTo(px + tx * halfW * 0.85 + nx * halfW, py + ty * halfW * 0.85 + ny * halfW);
+              ctx.stroke();
+
+              ctx.strokeStyle = pal.hi;
+              ctx.lineWidth = Math.max(0.75, 0.95 * s * widthFactor);
+              ctx.beginPath();
+              ctx.moveTo(px - tx * pitch * 0.36 - nx * halfW * 0.35, py - ty * pitch * 0.36 - ny * halfW * 0.35);
+              ctx.lineTo(px - tx * pitch * 0.06 + nx * halfW * 0.25, py - ty * pitch * 0.06 + ny * halfW * 0.25);
+              ctx.stroke();
+              d += pitch;
+            }
+            carry = d - segLen;
+          }
+        };
+
+        const drawRopeKnot = (pt, scale = 1.0) => {
+          const [kx, ky] = pt;
+          const r = Math.max(2.6, 4.4 * s * scale);
+          ctx.save();
+          ctx.lineCap = 'round';
+          // Contact shadow
+          ctx.fillStyle = 'rgba(18, 6, 10, 0.38)';
+          ctx.beginPath();
+          ctx.arc(kx, ky + 1.4 * s, r * 1.18, 0, Math.PI * 2);
+          ctx.fill();
+          // Cross-lashed double loop knot
+          for (const ang of [-0.58, 0.58]) {
+            const ca = Math.cos(ang), sa = Math.sin(ang);
+            ctx.strokeStyle = pal.ink;
+            ctx.lineWidth = r * 1.15 + 1.5 * s;
+            ctx.beginPath();
+            ctx.moveTo(kx - ca * r * 0.92, ky - sa * r * 0.92);
+            ctx.lineTo(kx + ca * r * 0.92, ky + sa * r * 0.92);
+            ctx.stroke();
+
+            ctx.strokeStyle = pal.base;
+            ctx.lineWidth = r * 1.05;
+            ctx.beginPath();
+            ctx.moveTo(kx - ca * r * 0.88, ky - sa * r * 0.88);
+            ctx.lineTo(kx + ca * r * 0.88, ky + sa * r * 0.88);
+            ctx.stroke();
+
+            ctx.strokeStyle = pal.hi;
+            ctx.lineWidth = Math.max(0.9, 1.15 * s * scale);
+            ctx.beginPath();
+            ctx.moveTo(kx - ca * r * 0.45, ky - sa * r * 0.45 - 0.6 * s);
+            ctx.lineTo(kx + ca * r * 0.35, ky + sa * r * 0.35 - 0.6 * s);
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+
+        // Helper for triple-coiled upper-arm rope cuff
+        const drawArmCuff = (seg) => {
+          const [inP, outP] = seg;
+          const dx = outP[0] - inP[0], dy = outP[1] - inP[1];
+          const len = Math.hypot(dx, dy) || 1;
+          // Unit vector along the arm (perpendicular to cuff width, pointing downward along arm)
+          let ax = -dy / len, ay = dx / len;
+          if (ay < 0) { ax = -ax; ay = -ay; }
+          const mid = [(inP[0] + outP[0]) * 0.5 + ax * 2.5, (inP[1] + outP[1]) * 0.5 + ay * 2.5];
+          const anchors = [];
+          for (const off of [-5.2, 0, 5.2]) {
+            const p0 = [inP[0] + ax * off, inP[1] + ay * off];
+            const pm = [mid[0] + ax * off, mid[1] + ay * off];
+            const p2 = [outP[0] + ax * off, outP[1] + ay * off];
+            drawBraidedStrand(sampleQuadBody(p0, pm, p2, 10), 0.94);
+            anchors.push(p0);
+          }
+          return anchors; // [topInner, midInner, botInner] in master coords
+        };
+
+        const sagWave = (Math.sin(t * 2.5) * 1.8 * phys + Math.abs(wind) * 2.8 + state.phys.bounceY * 18);
+
+        // A. Neck Double Collar + Throat-to-Clavicle Cord (clipped behind detached head's chin!)
+        ctx.save();
+        if (state.layers.headLayer && rp.chinJaw) {
+          ctx.beginPath();
+          ctx.rect(0, 0, viewLayout.w, viewLayout.h);
+          const j0 = ptHead(rp.chinJaw[0][0], rp.chinJaw[0][1]);
+          ctx.moveTo(j0[0], j0[1]);
+          for (let k = 1; k < rp.chinJaw.length; k++) {
+            const jk = ptHead(rp.chinJaw[k][0], rp.chinJaw[k][1]);
+            ctx.lineTo(jk[0], jk[1]);
+          }
+          ctx.closePath();
+          ctx.clip('evenodd');
+        }
+        const [nL, nC, nR] = rp.neck;
+        // Vertical throat/nape double cord down to clavicle/scapula knot
+        drawBraidedStrand(sampleQuadBody([nC[0] - 2.1, nC[1]], [(nC[0] + rp.clav[0]) * 0.5 - 2.1, (nC[1] + rp.clav[1]) * 0.5], [rp.clav[0] - 2.0, rp.clav[1]], 10), 0.90);
+        drawBraidedStrand(sampleQuadBody([nC[0] + 2.1, nC[1]], [(nC[0] + rp.clav[0]) * 0.5 + 2.1, (nC[1] + rp.clav[1]) * 0.5], [rp.clav[0] + 2.0, rp.clav[1]], 10), 0.90);
+        // Double neck collar coils
+        for (const dyOff of [-2.5, 2.5]) {
+          drawBraidedStrand(sampleQuadBody([nL[0], nL[1] + dyOff], [nC[0], nC[1] + dyOff + 3.0], [nR[0], nR[1] + dyOff], 12), 0.95);
+        }
+        drawRopeKnot(ptBody(nC[0], nC[1] + 0.5), 0.95);
+        ctx.restore();
+
+        // B. Chest / Back Harness & Extending Arm Cords
+        ctx.save();
+        const armAnchL = drawArmCuff(rp.armL);
+        const armAnchR = drawArmCuff(rp.armR);
+
+        if (rp.isBack) {
+          // 3/4 Back Harness: spine vertical double cord + ribcage wraps + scapula-to-arm cords
+          drawBraidedStrand(sampleQuadBody([rp.clav[0] - 2.0, rp.clav[1]], [(rp.clav[0] + rp.under[0]) * 0.5 - 2.0, (rp.clav[1] + rp.under[1]) * 0.5], [rp.under[0] - 2.0, rp.under[1]], 12), 0.94);
+          drawBraidedStrand(sampleQuadBody([rp.clav[0] + 2.0, rp.clav[1]], [(rp.clav[0] + rp.under[0]) * 0.5 + 2.0, (rp.clav[1] + rp.under[1]) * 0.5], [rp.under[0] + 2.0, rp.under[1]], 12), 0.94);
+          // Ribcage wraps toward visible right side-bust and left back
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.ribTopR, rp.sideBustTop, 12), 0.94);
+          drawBraidedStrand(sampleQuadBody(rp.under, rp.ribBotR, rp.sideBustBot, 12), 0.94);
+          drawBraidedStrand(sampleQuadBody(rp.clav, [332, 368], rp.outerL, 10), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.under, [330, 428], rp.outerL, 10), 0.92);
+          // Extending cords to both upper-arm cuffs
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopL, armAnchL[0], 12, 3.0 + sagWave), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.outerL, rp.cBotL, armAnchL[2], 12, 4.0 + sagWave), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopR, armAnchR[0], 12, 3.0 + sagWave), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.under, rp.cBotR, armAnchR[2], 12, 4.0 + sagWave), 0.92);
+          // Tail & knots
+          const tailSway = state.phys.tasselX * 14 + wind * 8;
+          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] + tailSway * 0.4, rp.under[1] + 13], [rp.under[0] + tailSway, rp.under[1] + 25], 8), 0.84);
+          drawRopeKnot(ptBody(rp.clav[0], rp.clav[1]), 1.02);
+          drawRopeKnot(ptBody(rp.under[0], rp.under[1]), 0.98);
+          drawRopeKnot(ptBody(armAnchL[1][0], armAnchL[1][1]), 0.88);
+          drawRopeKnot(ptBody(armAnchR[1][0], armAnchR[1][1]), 0.88);
+        } else {
+          // Front / 3/4-Front Shibari Chest Cradle + Chest-to-Arm Extending Strands
+          // Extending strands from collarbone knot & outer chest anchors out to both upper-arm cuffs
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopL, armAnchL[0], 14, 3.2 + sagWave), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.outerL, rp.cBotL, armAnchL[2], 12, 4.5 + sagWave), 0.90);
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopR, armAnchR[0], 14, 3.2 + sagWave), 0.92);
+          drawBraidedStrand(sampleQuadBody(rp.outerR, rp.cBotR, armAnchR[2], 12, 4.5 + sagWave), 0.90);
+
+          // Upper-bust arches (collarbone knot -> over top of left & right breast -> outer chest anchors)
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.topL, rp.outerL, 14), 0.96);
+          drawBraidedStrand(sampleQuadBody(rp.clav, rp.topR, rp.outerR, 14), 0.96);
+
+          // Under-bust cradle arches (under-bust knot -> beneath left & right breast -> outer chest anchors)
+          drawBraidedStrand(sampleQuadBody(rp.under, rp.botL, rp.outerL, 14), 0.96);
+          drawBraidedStrand(sampleQuadBody(rp.under, rp.botR, rp.outerR, 14), 0.96);
+
+          // Inner cleavage V-cradle tying cleavage center to outer breast anchors
+          drawBraidedStrand(sampleQuadBody(rp.cleav, [(rp.cleav[0] + rp.botL[0]) * 0.5, (rp.cleav[1] + rp.botL[1]) * 0.5 + 4], rp.outerL, 12), 0.88);
+          drawBraidedStrand(sampleQuadBody(rp.cleav, [(rp.cleav[0] + rp.botR[0]) * 0.5, (rp.cleav[1] + rp.botR[1]) * 0.5 + 4], rp.outerR, 12), 0.88);
+
+          // Central sternum double vertical column (clav -> cleav -> under) + swaying knot tail
+          drawBraidedStrand(sampleQuadBody([rp.clav[0] - 2.0, rp.clav[1]], [rp.cleav[0] - 2.0, rp.cleav[1]], [rp.under[0] - 1.8, rp.under[1]], 12), 0.92);
+          drawBraidedStrand(sampleQuadBody([rp.clav[0] + 2.0, rp.clav[1]], [rp.cleav[0] + 2.0, rp.cleav[1]], [rp.under[0] + 1.8, rp.under[1]], 12), 0.92);
+          const tailSway = state.phys.tasselX * 14 + wind * 8;
+          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] - 3 + tailSway * 0.4, rp.under[1] + 12], [rp.under[0] - 5 + tailSway, rp.under[1] + 23], 7), 0.82);
+          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] + 3 + tailSway * 0.4, rp.under[1] + 11], [rp.under[0] + 6 + tailSway, rp.under[1] + 20], 7), 0.82);
+
+          // Lashing knots at every anatomical junction
+          drawRopeKnot(ptBody(rp.clav[0], rp.clav[1]), 1.04);
+          drawRopeKnot(ptBody(rp.cleav[0], rp.cleav[1]), 0.98);
+          drawRopeKnot(ptBody(rp.under[0], rp.under[1]), 0.98);
+          drawRopeKnot(ptBody(rp.outerL[0], rp.outerL[1]), 0.88);
+          drawRopeKnot(ptBody(rp.outerR[0], rp.outerR[1]), 0.88);
+          drawRopeKnot(ptBody(armAnchL[1][0], armAnchL[1][1]), 0.88);
+          drawRopeKnot(ptBody(armAnchR[1][0], armAnchR[1][1]), 0.88);
+        }
         ctx.restore();
       }
 
@@ -3384,6 +3720,27 @@
       });
       const p = STOCK_PAIRING[state.outfit];
       if (p) applyStocking(p[0], p[1], p[2], true); else applyStocking(null, null, null, true);
+    })();
+
+    // ---- Rope Harness Tone UI wiring
+    (function initRopeUI() {
+      const box = document.getElementById('rope-tones');
+      const chk = document.getElementById('acc-rope-chk');
+      if (!box || !chk) return;
+      const syncDim = () => { box.style.opacity = state.acc.rope ? '1' : '0.4'; };
+      chk.addEventListener('change', syncDim);
+      box.querySelectorAll('button[data-rope-tone]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.ropeTone = btn.dataset.ropeTone;
+          state.acc.rope = true;
+          chk.checked = true;
+          syncDim();
+          box.querySelectorAll('button[data-rope-tone]').forEach(b => {
+            b.setAttribute('aria-pressed', String(b === btn));
+          });
+        });
+      });
+      syncDim();
     })();
 </script>
 </body>
