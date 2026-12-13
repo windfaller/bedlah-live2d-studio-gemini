@@ -790,11 +790,27 @@
                 <span class="text-[12.5px] font-semibold text-[#f7e7d4]">頸胸臂編織縛繩 <span class="text-[11px] text-[#a59790] font-normal">(頸部延胸口至雙臂)</span></span>
                 <input id="acc-rope-chk" type="checkbox" class="toggle-switch" data-acc="rope" checked />
               </label>
-              <div id="rope-tones" class="rope-tones" role="group" aria-label="繩飾材質配色">
-                <button type="button" data-rope-tone="hemp" aria-pressed="true"><span class="rope-dot" style="background:#c99b68"></span>麻繩</button>
-                <button type="button" data-rope-tone="crimson" aria-pressed="false"><span class="rope-dot" style="background:#c9243f"></span>緋紅</button>
-                <button type="button" data-rope-tone="obsidian" aria-pressed="false"><span class="rope-dot" style="background:#35303d"></span>玄黑</button>
-                <button type="button" data-rope-tone="theme" aria-pressed="false"><span class="rope-dot" style="background:linear-gradient(135deg,#f1d39b,#e85675)"></span>隨服飾</button>
+              <div id="rope-panel" class="pl-2 pr-1 py-1.5 mb-1 rounded-lg bg-white/[0.025] border border-white/[0.07] space-y-2 transition-opacity">
+                <div id="rope-tones" class="rope-tones !my-0" role="group" aria-label="繩飾材質配色">
+                  <button type="button" data-rope-tone="hemp" aria-pressed="true"><span class="rope-dot" style="background:#c99b68"></span>麻繩</button>
+                  <button type="button" data-rope-tone="crimson" aria-pressed="false"><span class="rope-dot" style="background:#c9243f"></span>緋紅</button>
+                  <button type="button" data-rope-tone="obsidian" aria-pressed="false"><span class="rope-dot" style="background:#35303d"></span>玄黑</button>
+                  <button type="button" data-rope-tone="theme" aria-pressed="false"><span class="rope-dot" style="background:linear-gradient(135deg,#f1d39b,#e85675)"></span>隨服飾</button>
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11.5px] mb-0.5">
+                    <label for="sl-ropeThick" class="text-[#d6c9bf]">繩子粗細 <span class="text-[10.5px] text-[#9e918a]">(細繩↔粗麻繩)</span></label>
+                    <span id="val-ropeThick" class="font-mono text-[#f1d39b]">1.00</span>
+                  </div>
+                  <input id="sl-ropeThick" class="rig-slider" type="range" min="0.55" max="1.75" step="0.05" value="1.00" data-param="ropeThick" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-[11.5px] mb-0.5">
+                    <label for="sl-ropeTight" class="text-[#d6c9bf]">繩子鬆緊 <span class="text-[10.5px] text-[#9e918a]">(寬鬆垂墜↔緊縛勒膚)</span></label>
+                    <span id="val-ropeTight" class="font-mono text-[#f1d39b]">0.45</span>
+                  </div>
+                  <input id="sl-ropeTight" class="rig-slider" type="range" min="0.00" max="1.00" step="0.02" value="0.45" data-param="ropeTight" />
+                </div>
               </div>
               <label class="toggle-row">
                 <span class="text-[12.5px]">輕紗鑲鑽面紗 <span class="text-[11px] text-[#a59790]">(跟隨獨立頭層擺動)</span></span>
@@ -1208,13 +1224,13 @@
         hairZone: 'classic',
         rope: {
           chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
-          neck: [[352, 289], [378, 297], [402, 289]],
-          clav: [392, 340], cleav: [414, 392], under: [415, 434],
-          topL: [356, 348], outerL: [328, 386], botL: [358, 434],
+          neck: [[342, 288], [367, 296], [389, 288]],
+          clav: [388, 340], cleav: [414, 392], under: [415, 434],
+          topL: [354, 348], outerL: [328, 386], botL: [358, 434],
           topR: [442, 346], outerR: [466, 384], botR: [454, 430],
-          armL: [[284, 398], [247, 381]], armR: [[482, 398], [514, 385]],
-          cTopL: [336, 358], cBotL: [305, 404],
-          cTopR: [446, 358], cBotR: [476, 402],
+          armL: [[245, 435], [199, 418]], armR: [[484, 432], [518, 421]],
+          cTopL: [314, 382], cBotL: [286, 424],
+          cTopR: [450, 380], cBotR: [476, 420],
         },
       },
       side: {
@@ -1241,13 +1257,13 @@
         hairZone: 'side',
         rope: {
           chinJaw: [[384, 205], [384, 248], [404, 270], [425, 279], [442, 268], [454, 248], [454, 205]],
-          neck: [[372, 287], [401, 295], [419, 288]],
-          clav: [420, 343], cleav: [456, 390], under: [455, 432],
+          neck: [[369, 286], [393, 294], [413, 287]],
+          clav: [418, 343], cleav: [456, 390], under: [455, 432],
           topL: [388, 348], outerL: [364, 388], botL: [396, 434],
           topR: [470, 354], outerR: [488, 388], botR: [480, 428],
-          armL: [[322, 412], [283, 395]], armR: [[492, 398], [525, 403]],
-          cTopL: [366, 366], cBotL: [340, 412],
-          cTopR: [462, 368], cBotR: [490, 404],
+          armL: [[309, 446], [270, 432]], armR: [[518, 436], [556, 442]],
+          cTopL: [358, 388], cBotL: [334, 428],
+          cTopR: [474, 386], cBotR: [504, 424],
         },
       },
       fan: {
@@ -1274,13 +1290,13 @@
         hairZone: 'fan',
         rope: {
           chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
-          neck: [[352, 289], [378, 297], [402, 289]],
-          clav: [392, 340], cleav: [414, 392], under: [415, 434],
-          topL: [356, 348], outerL: [328, 386], botL: [358, 434],
+          neck: [[342, 288], [366, 296], [386, 288]],
+          clav: [388, 340], cleav: [414, 392], under: [415, 434],
+          topL: [354, 348], outerL: [328, 386], botL: [358, 434],
           topR: [442, 346], outerR: [465, 380], botR: [454, 430],
-          armL: [[292, 402], [255, 389]], armR: [[478, 292], [503, 322]],
-          cTopL: [338, 364], cBotL: [308, 404],
-          cTopR: [442, 322], cBotR: [476, 352],
+          armL: [[271, 434], [238, 422]], armR: [[463, 304], [497, 326]],
+          cTopL: [326, 382], cBotL: [298, 422],
+          cTopR: [432, 326], cBotR: [470, 356],
         },
       },
       veil: {
@@ -1307,13 +1323,13 @@
         hairZone: 'veil',
         rope: {
           chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
-          neck: [[352, 289], [378, 297], [402, 289]],
-          clav: [392, 340], cleav: [414, 392], under: [415, 434],
-          topL: [356, 348], outerL: [328, 380], botL: [358, 432],
+          neck: [[342, 288], [367, 296], [389, 288]],
+          clav: [388, 340], cleav: [414, 392], under: [415, 434],
+          topL: [354, 348], outerL: [328, 380], botL: [358, 432],
           topR: [442, 346], outerR: [466, 380], botR: [454, 430],
-          armL: [[284, 294], [260, 326]], armR: [[486, 294], [510, 326]],
-          cTopL: [334, 320], cBotL: [294, 356],
-          cTopR: [446, 320], cBotR: [488, 356],
+          armL: [[278, 298], [252, 326]], armR: [[466, 298], [494, 326]],
+          cTopL: [330, 322], cBotL: [294, 358],
+          cTopR: [436, 322], cBotR: [476, 358],
         },
       },
       back: {
@@ -1341,14 +1357,14 @@
         rope: {
           isBack: true,
           chinJaw: [[368, 205], [368, 246], [392, 268], [414, 276], [430, 266], [442, 246], [442, 205]],
-          neck: [[345, 289], [365, 294], [396, 289]],
-          clav: [356, 358], under: [354, 438],
-          outerL: [314, 386],
+          neck: [[352, 289], [373, 294], [398, 289]],
+          clav: [358, 358], under: [354, 438],
+          outerL: [318, 390],
           ribTopR: [414, 356], sideBustTop: [458, 380],
           ribBotR: [412, 438], sideBustBot: [458, 422],
-          armL: [[312, 420], [276, 412]], armR: [[405, 409], [448, 398]],
-          cTopL: [328, 386], cBotL: [324, 432],
-          cTopR: [386, 380], cBotR: [384, 428],
+          armL: [[317, 455], [283, 447]], armR: [[425, 450], [465, 441]],
+          cTopL: [332, 404], cBotL: [318, 440],
+          cTopR: [392, 402], cBotR: [392, 448],
         },
       },
       hang: {
@@ -1377,11 +1393,11 @@
         hairZone: 'hang',
         rope: {
           chinJaw: [[348, 280], [348, 338], [364, 350], [380, 355], [396, 350], [412, 338], [412, 280]],
-          neck: [[355, 358], [380, 365], [405, 358]],
+          neck: [[360, 358], [380, 365], [399, 358]],
           clav: [380, 405], cleav: [380, 452], under: [380, 492],
           topL: [342, 412], outerL: [318, 452], botL: [340, 492],
           topR: [418, 412], outerR: [442, 452], botR: [420, 492],
-          armL: [[325, 344], [282, 336]], armR: [[435, 344], [478, 336]],
+          armL: [[321, 345], [280, 338]], armR: [[434, 345], [475, 338]],
           cTopL: [348, 376], cBotL: [322, 402],
           cTopR: [412, 376], cBotR: [438, 402],
         },
@@ -1410,13 +1426,13 @@
         hairZone: 'atease',
         rope: {
           chinJaw: [[344, 205], [344, 248], [364, 270], [386, 281], [404, 271], [416, 250], [416, 205]],
-          neck: [[352, 289], [379, 297], [402, 289]],
-          clav: [394, 340], cleav: [418, 390], under: [418, 434],
+          neck: [[343, 288], [367, 296], [389, 288]],
+          clav: [388, 340], cleav: [418, 390], under: [418, 434],
           topL: [354, 348], outerL: [326, 386], botL: [358, 434],
-          topR: [446, 346], outerR: [470, 384], botR: [456, 430],
-          armL: [[284, 404], [244, 390]], armR: [[478, 402], [510, 390]],
-          cTopL: [336, 364], cBotL: [304, 408],
-          cTopR: [446, 364], cBotR: [478, 406],
+          topR: [446, 346], outerR: [468, 384], botR: [456, 430],
+          armL: [[284, 444], [248, 434]], armR: [[471, 444], [494, 436]],
+          cTopL: [328, 386], cBotL: [304, 428],
+          cTopR: [444, 386], cBotR: [472, 426],
         },
       },
     };
@@ -1463,6 +1479,7 @@
         bodyX: 0, bodyZ: 0, breath: 0.2,
         physics: 0.85, chestPhysics: 0.50, hairPhysics: 0.75,
         wind: 0.15, diamondGlow: 1.0, silkGlow: 0.40,
+        ropeThick: 1.00, ropeTight: 0.45,
       },
 
       // Second-order critically-damped live state (velocities included for organic head inertia!)
@@ -2373,6 +2390,768 @@
       }
     }
 
+    // =========================================================================
+    // VERLET CATENARY & PENDULUM ROPE PHYSICS + 3D SCALLOPED OVA BRAID RENDERER
+    // =========================================================================
+    const ropeSim = {
+      pose: null,
+      spans: {},
+      tails: {},
+      impulseX: 0,
+      impulseY: 0,
+    };
+
+    function deformBodyMaster(px, py, t) {
+      const [du, dv] = deformBodyUV(px / 756, py / 1344, t);
+      return [du * 756, dv * 1344];
+    }
+
+    function getArmCuffGeometry(seg, thick, slack) {
+      const [inP, outP] = seg;
+      const dx = outP[0] - inP[0], dy = outP[1] - inP[1];
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len, uy = dy / len;
+      let ax = -uy, ay = ux;
+      if (ay < 0) { ax = -ax; ay = -ay; }
+      // Stay strictly within arm skin silhouette; loosening droops downward along the arm axis!
+      const cinchPx = (1.0 - slack) * 1.1;
+      const slideDown = slack * 4.5;
+      const pIn = [inP[0] + ux * cinchPx + ax * slideDown * 0.45, inP[1] + uy * cinchPx + ay * slideDown * 0.45];
+      const pOut = [outP[0] - ux * cinchPx + ax * slideDown * 0.45, outP[1] - uy * cinchPx + ay * slideDown * 0.45];
+      const gap = (4.5 * Math.pow(thick, 0.82)) * (0.90 + 0.22 * slack);
+      const cylBulge = 3.6 + 4.8 * slack;
+      const midBase = [(pIn[0] + pOut[0]) * 0.5 + ax * cylBulge, (pIn[1] + pOut[1]) * 0.5 + ay * cylBulge + slack * 2.8];
+      const coils = [];
+      const anchors = [];
+      for (const mul of [-1, 0, 1]) {
+        const off = mul * gap;
+        const c0 = [pIn[0] + ax * off, pIn[1] + ay * off];
+        const cm = [midBase[0] + ax * off, midBase[1] + ay * off];
+        const c2 = [pOut[0] + ax * off, pOut[1] + ay * off];
+        coils.push([c0, cm, c2]);
+        anchors.push(c0);
+      }
+      return { coils, anchors, axis: [ax, ay] };
+    }
+
+    function buildPoseRopeAnchors(rig, thick, slack, t) {
+      const rp = rig.rope;
+      const cuffL = getArmCuffGeometry(rp.armL, thick, slack);
+      const cuffR = getArmCuffGeometry(rp.armR, thick, slack);
+      const D = (p) => deformBodyMaster(p[0], p[1], t);
+
+      const clav = D(rp.clav);
+      const under = D(rp.under);
+      const outerL = D(rp.outerL);
+      const aL0 = D(cuffL.anchors[0]);
+      const aL2 = D(cuffL.anchors[2]);
+      const aR0 = D(cuffR.anchors[0]);
+      const aR2 = D(cuffR.anchors[2]);
+
+      const spanDefs = {};
+      if (rp.isBack) {
+        spanDefs.armTopL = { a: clav,   b: aL0, ctrl: D(rp.cTopL), slackMul: 0.38, freeAir: true };
+        spanDefs.armBotL = { a: outerL, b: aL2, ctrl: D(rp.cBotL), slackMul: 0.44, freeAir: true };
+        spanDefs.armTopR = { a: clav,   b: aR0, ctrl: D(rp.cTopR), slackMul: 0.38, freeAir: true };
+        spanDefs.armBotR = { a: under,  b: aR2, ctrl: D(rp.cBotR), slackMul: 0.44, freeAir: true };
+        spanDefs.ribTopR = { a: clav,   b: D(rp.sideBustTop), ctrl: D(rp.ribTopR), slackMul: 0.16, freeAir: false };
+        spanDefs.ribBotR = { a: under,  b: D(rp.sideBustBot), ctrl: D(rp.ribBotR), slackMul: 0.20, freeAir: false };
+        spanDefs.ribTopL = { a: clav,   b: outerL, ctrl: D([332, 368]), slackMul: 0.16, freeAir: false };
+        spanDefs.ribBotL = { a: under,  b: outerL, ctrl: D([330, 428]), slackMul: 0.20, freeAir: false };
+      } else {
+        const cleav = D(rp.cleav);
+        const outerR = D(rp.outerR);
+        spanDefs.armTopL = { a: clav,   b: aL0, ctrl: D(rp.cTopL), slackMul: 0.50, freeAir: true };
+        spanDefs.armBotL = { a: outerL, b: aL2, ctrl: D(rp.cBotL), slackMul: 0.62, freeAir: true };
+        spanDefs.armTopR = { a: clav,   b: aR0, ctrl: D(rp.cTopR), slackMul: 0.50, freeAir: true };
+        spanDefs.armBotR = { a: outerR, b: aR2, ctrl: D(rp.cBotR), slackMul: 0.62, freeAir: true };
+        spanDefs.topL    = { a: clav,   b: outerL, ctrl: D(rp.topL), slackMul: 0.18, freeAir: false, isUpperBust: true };
+        spanDefs.topR    = { a: clav,   b: outerR, ctrl: D(rp.topR), slackMul: 0.18, freeAir: false, isUpperBust: true };
+        spanDefs.botL    = { a: under,  b: outerL, ctrl: D(rp.botL), slackMul: 0.22, freeAir: false };
+        spanDefs.botR    = { a: under,  b: outerR, ctrl: D(rp.botR), slackMul: 0.22, freeAir: false };
+        spanDefs.cleavL  = { a: cleav,  b: outerL, ctrl: D([(rp.cleav[0] + rp.botL[0]) * 0.5, (rp.cleav[1] + rp.botL[1]) * 0.5 + 5]), slackMul: 0.20, freeAir: false };
+        spanDefs.cleavR  = { a: cleav,  b: outerR, ctrl: D([(rp.cleav[0] + rp.botR[0]) * 0.5, (rp.cleav[1] + rp.botR[1]) * 0.5 + 5]), slackMul: 0.20, freeAir: false };
+      }
+
+      const pairSep = 2.0 * Math.pow(thick, 0.8);
+      const tailDefs = {
+        centerL: { root: [under[0] - pairSep, under[1] + 1], len: 30 + 30 * slack, biasX: -3.2 },
+        centerR: { root: [under[0] + pairSep, under[1] + 1], len: 21 + 22 * slack, biasX:  3.6 },
+        cuffL:   { root: [aL2[0], aL2[1] + 1],               len: 18 + 20 * slack, biasX: -2.4 },
+        cuffR:   { root: [aR2[0], aR2[1] + 1],               len: 18 + 20 * slack, biasX:  2.4 },
+      };
+
+      return { cuffL, cuffR, spanDefs, tailDefs };
+    }
+
+    function stepRopePhysics(dt, t, dBodyX, dFaceX, effWind) {
+      if (!state.acc.rope || !state.layers.accessories || !state.layers.torso) return;
+      const rig = POSE_RIGS[state.pose];
+      if (!rig || !rig.rope) return;
+
+      const P = state.params;
+      const L = state.live;
+      const ph = state.phys;
+      const thick = P.ropeThick;
+      const tight = P.ropeTight;
+      const slack = 1.0 - tight;
+      const physScale = 0.25 + 0.95 * P.physics;
+
+      const { spanDefs, tailDefs } = buildPoseRopeAnchors(rig, thick, slack, t);
+
+      // Re-seed cleanly on pose change
+      if (ropeSim.pose !== state.pose) {
+        ropeSim.pose = state.pose;
+        ropeSim.spans = {};
+        ropeSim.tails = {};
+        const N = 9;
+        for (const [k, def] of Object.entries(spanDefs)) {
+          const xs = new Float32Array(N), ys = new Float32Array(N);
+          const pxs = new Float32Array(N), pys = new Float32Array(N);
+          const sag0 = def.freeAir ? (4 + 26 * slack) : (1 + 8 * slack);
+          for (let i = 0; i < N; i++) {
+            const u = i / (N - 1), inv = 1 - u;
+            const x = inv * inv * def.a[0] + 2 * inv * u * def.ctrl[0] + u * u * def.b[0];
+            const y = inv * inv * def.a[1] + 2 * inv * u * def.ctrl[1] + u * u * def.b[1] + Math.sin(u * Math.PI) * sag0;
+            xs[i] = pxs[i] = x;
+            ys[i] = x && (y - 1.2); // slight initial drop settle
+            pys[i] = y - 2.0;
+            ys[i] = y;
+          }
+          ropeSim.spans[k] = { N, xs, ys, pxs, pys };
+        }
+        const TN = 7;
+        for (const [k, def] of Object.entries(tailDefs)) {
+          const xs = new Float32Array(TN), ys = new Float32Array(TN);
+          const pxs = new Float32Array(TN), pys = new Float32Array(TN);
+          for (let i = 0; i < TN; i++) {
+            const u = i / (TN - 1);
+            const x = def.root[0] + def.biasX * u;
+            const y = def.root[1] + def.len * u;
+            xs[i] = pxs[i] = x;
+            ys[i] = pys[i] = y;
+          }
+          ropeSim.tails[k] = { N: TN, xs, ys, pxs, pys };
+        }
+      }
+
+      const flipSign = state.mirror ? -1 : 1;
+      const windMaster = effWind * flipSign;
+      const SUB = 3;
+      const h = Math.min(0.032, dt) / SUB;
+      const h2 = h * h;
+      const damp = Math.exp(-1.75 * h);
+      const tailDamp = Math.exp(-1.35 * h);
+
+      // External accelerations in 756x1344 character space: gravity + body sway inertia + chest/bounce kick + wind turbulence
+      const gravY = 1520;
+      const inertiaX = (-dBodyX * 92.0 - L.bodyVZ * 72.0 - dFaceX * 15.0 + ph.chestVX * 2200 + ropeSim.impulseX) * physScale;
+      const inertiaY = (-ph.bounceVY * 3200 + ph.chestVY * 1950 + ropeSim.impulseY) * physScale;
+      ropeSim.impulseX *= Math.pow(0.04, dt);
+      ropeSim.impulseY *= Math.pow(0.04, dt);
+
+      // 1. Step 2-endpoint pinned spans
+      const slackCurve = 0.16 * slack + 0.84 * slack * slack;
+      const surfStiff = 0.10 + 0.78 * Math.pow(tight, 1.25);
+
+      for (const [k, def] of Object.entries(spanDefs)) {
+        const ch = ropeSim.spans[k];
+        if (!ch) continue;
+        const { N, xs, ys, pxs, pys } = ch;
+        const chord = Math.hypot(def.b[0] - def.a[0], def.b[1] - def.a[1]);
+        // Base curve arc-length along anatomical guide when tight, expanding into catenary slack when loose
+        const guideLen = Math.hypot(def.ctrl[0] - def.a[0], def.ctrl[1] - def.a[1]) * 0.5 +
+                         Math.hypot(def.b[0] - def.ctrl[0], def.b[1] - def.ctrl[1]) * 0.5 + chord * 0.5;
+        const baseLen = def.freeAir ? chord : Math.max(chord, guideLen * 0.985);
+        const totalLen = baseLen * (1.004 + def.slackMul * slackCurve);
+        const segLen = totalLen / (N - 1);
+
+        for (let step = 0; step < SUB; step++) {
+          xs[0] = pxs[0] = def.a[0]; ys[0] = pys[0] = def.a[1];
+          xs[N - 1] = pxs[N - 1] = def.b[0]; ys[N - 1] = pys[N - 1] = def.b[1];
+
+          for (let i = 1; i < N - 1; i++) {
+            const u = i / (N - 1), inv = 1 - u;
+            const vx = (xs[i] - pxs[i]) * damp;
+            const vy = (ys[i] - pys[i]) * damp;
+            pxs[i] = xs[i];
+            pys[i] = ys[i];
+
+            const turb = Math.sin(t * 3.3 + i * 0.9 + (def.a[0] * 0.05)) * (16 + 90 * Math.abs(windMaster)) * physScale;
+            const wForce = windMaster * (def.freeAir ? (270 + 180 * slack) : (95 + 110 * slack));
+            const gScale = def.freeAir ? (0.45 + 0.85 * slack) : (0.18 + 0.85 * slack);
+
+            xs[i] += vx + (inertiaX * (def.freeAir ? 1.15 : 0.55) + wForce + turb) * h2;
+            ys[i] += vy + (gravY * gScale + inertiaY) * h2;
+
+            // Body-surface contour attraction for chest/ribcage arches (tight = hugs 3D bust contour; loose = drapes freely)
+            if (!def.freeAir) {
+              const gx = inv * inv * def.a[0] + 2 * inv * u * def.ctrl[0] + u * u * def.b[0];
+              const gy = inv * inv * def.a[1] + 2 * inv * u * def.ctrl[1] + u * u * def.b[1];
+              const pull = surfStiff * 0.24;
+              xs[i] += (gx - xs[i]) * pull;
+              if (def.isUpperBust) {
+                // Upper breast arch rests on the upper slope of the breast mound when tight, drapes over it when loose
+                const minRestY = gy - 1.5;
+                ys[i] += (gy - ys[i]) * pull;
+                if (tight > 0.35 && ys[i] > gy + 10 * slack + 2.5) {
+                  ys[i] = gy + 10 * slack + 2.5;
+                } else if (ys[i] < minRestY - 4) {
+                  ys[i] += (minRestY - ys[i]) * 0.25;
+                }
+              } else {
+                // Under-bust cradle cannot slice upward through the breast mound; hangs below gy when loose
+                ys[i] += (gy - ys[i]) * (pull * 0.75);
+                if (ys[i] < gy - 1.5) ys[i] = gy - 1.5;
+              }
+            }
+          }
+
+          // Gauss-Seidel distance constraints
+          for (let it = 0; it < 7; it++) {
+            xs[0] = def.a[0]; ys[0] = def.a[1];
+            xs[N - 1] = def.b[0]; ys[N - 1] = def.b[1];
+            for (let i = 0; i < N - 1; i++) {
+              const dx = xs[i + 1] - xs[i], dy = ys[i + 1] - ys[i];
+              const d = Math.hypot(dx, dy) || 0.0001;
+              // Allow slight elastic stretch only when ultra-tight; enforce inextensible rope length!
+              const diff = (d - segLen) / d;
+              if (i === 0) {
+                xs[1] -= dx * diff; ys[1] -= dy * diff;
+              } else if (i + 1 === N - 1) {
+                xs[i] += dx * diff; ys[i] += dy * diff;
+              } else {
+                xs[i] += dx * diff * 0.5; ys[i] += dy * diff * 0.5;
+                xs[i + 1] -= dx * diff * 0.5; ys[i + 1] -= dy * diff * 0.5;
+              }
+            }
+          }
+        }
+      }
+
+      // 2. Step 1-endpoint free-hanging pendulum tails
+      let tailIdx = 0;
+      for (const [k, def] of Object.entries(tailDefs)) {
+        tailIdx++;
+        const ch = ropeSim.tails[k];
+        if (!ch) continue;
+        const { N, xs, ys, pxs, pys } = ch;
+        const segLen = def.len / (N - 1);
+
+        for (let step = 0; step < SUB; step++) {
+          xs[0] = pxs[0] = def.root[0];
+          ys[0] = pys[0] = def.root[1];
+          for (let i = 1; i < N; i++) {
+            const u = i / (N - 1);
+            const vx = (xs[i] - pxs[i]) * tailDamp;
+            const vy = (ys[i] - pys[i]) * tailDamp;
+            pxs[i] = xs[i];
+            pys[i] = ys[i];
+
+            const flutter = Math.sin(t * (3.6 + tailIdx * 0.35) - i * 0.75) * (24 + 135 * Math.abs(windMaster)) * physScale;
+            const wForce = windMaster * (310 + 160 * u) + def.biasX * 26;
+            xs[i] += vx + (inertiaX * (1.25 + 0.35 * u) + wForce + flutter) * h2;
+            ys[i] += vy + (gravY * 1.05 + inertiaY) * h2;
+          }
+
+          for (let it = 0; it < 6; it++) {
+            xs[0] = def.root[0]; ys[0] = def.root[1];
+            for (let i = 0; i < N - 1; i++) {
+              const dx = xs[i + 1] - xs[i], dy = ys[i + 1] - ys[i];
+              const d = Math.hypot(dx, dy) || 0.0001;
+              const diff = (d - segLen) / d;
+              if (i === 0) {
+                xs[1] -= dx * diff; ys[1] -= dy * diff;
+              } else {
+                xs[i] += dx * diff * 0.45; ys[i] += dy * diff * 0.45;
+                xs[i + 1] -= dx * diff * 0.55; ys[i + 1] -= dy * diff * 0.55;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    function drawPhysicalRopeHarness(ctx, rig, meta, s, flipSign, ptBody, ptHead, t) {
+      const rp = rig.rope;
+      const [sr, sg, sb] = meta.silk;
+      const [gr, gg, gb] = meta.gold;
+      const thick = state.params.ropeThick;
+      const tight = state.params.ropeTight;
+      const slack = 1.0 - tight;
+
+      const ROPE_PALETTES = {
+        hemp:     { ink: '#261409', deep: '#4c2c14', shade: '#87592d', base: '#ca9c67', hi: '#f5dfb8', fiber: 'rgba(248,228,190,0.45)' },
+        crimson:  { ink: '#26050e', deep: '#4e0918', shade: '#821128', base: '#c62642', hi: '#ff9aad', fiber: 'rgba(255,190,204,0.38)' },
+        obsidian: { ink: '#0a080e', deep: '#17141e', shade: '#272331', base: '#433d50', hi: '#8d84a0', fiber: 'rgba(180,172,200,0.30)' },
+      };
+      let pal = ROPE_PALETTES[state.ropeTone];
+      if (!pal) {
+        const lum = (sr * 0.3 + sg * 0.59 + sb * 0.11);
+        const br = lum > 185 ? Math.round(sr * 0.78) : Math.min(238, sr + 28);
+        const bg = lum > 185 ? Math.round(sg * 0.76) : Math.min(238, sg + 24);
+        const bb = lum > 185 ? Math.round(sb * 0.76) : Math.min(238, sb + 26);
+        pal = {
+          ink:   `rgb(${Math.round(br * 0.20)}, ${Math.round(bg * 0.18)}, ${Math.round(bb * 0.22)})`,
+          deep:  `rgb(${Math.round(br * 0.38)}, ${Math.round(bg * 0.35)}, ${Math.round(bb * 0.40)})`,
+          shade: `rgb(${Math.round(br * 0.62)}, ${Math.round(bg * 0.58)}, ${Math.round(bb * 0.63)})`,
+          base:  `rgb(${br}, ${bg}, ${bb})`,
+          hi:    `rgb(${Math.min(255, Math.round((br + gr) * 0.55 + 42))}, ${Math.min(255, Math.round((bg + gg) * 0.55 + 42))}, ${Math.min(255, Math.round((bb + gb) * 0.55 + 42))})`,
+          fiber: `rgba(${gr}, ${gg}, ${gb}, 0.35)`,
+        };
+      }
+
+      const m2s = (mx, my) => uvToScreen(mx / 756, my / 1344);
+
+      // Catmull-Rom spline upsampler on screen points + sag depth array
+      const upsampleSpline = (sPts, sags, subdiv = 3) => {
+        const n = sPts.length;
+        if (n < 3) return { pts: sPts, sags: sags || sPts.map(() => 0) };
+        const out = [], outSag = [];
+        for (let i = 0; i < n - 1; i++) {
+          const p0 = sPts[Math.max(0, i - 1)];
+          const p1 = sPts[i];
+          const p2 = sPts[i + 1];
+          const p3 = sPts[Math.min(n - 1, i + 2)];
+          const g1 = sags ? sags[i] : 0, g2 = sags ? sags[i + 1] : 0;
+          const steps = (i === n - 2) ? subdiv : subdiv;
+          for (let j = 0; j < steps; j++) {
+            const u = j / steps, u2 = u * u, u3 = u2 * u;
+            const x = 0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * u + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * u2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * u3);
+            const y = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * u + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * u2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * u3);
+            out.push([x, y]);
+            outSag.push(g1 + (g2 - g1) * u);
+          }
+        }
+        out.push(sPts[n - 1]);
+        outSag.push(sags ? sags[n - 1] : 0);
+        return { pts: out, sags: outSag };
+      };
+
+      const strokePoly = (pts) => {
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+        ctx.stroke();
+      };
+
+      // True 3D Scalloped Helical Braided Rope Renderer
+      const drawRope3D = (rawPts, rawSags, opts = {}) => {
+        if (!rawPts || rawPts.length < 2) return;
+        const wMul = opts.widthMul || 1.0;
+        const isWrap = !!opts.isWrap;       // cylindrical limb/neck wrap -> tapers & darkens around edges
+        const isContact = !!opts.isContact; // touches skin -> warm cinch indentation when tight
+        const isTail = !!opts.isTail;
+
+        const { pts, sags } = upsampleSpline(rawPts, rawSags, 3);
+        const w = Math.max(1.85, 3.85 * s * thick * wMul);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // 1A. Warm Skin-Indentation Blush / AO Crease when rope is pulled tight against soft skin
+        if (isContact && tight > 0.22) {
+          ctx.strokeStyle = `rgba(92, 20, 32, ${(0.07 + 0.23 * tight).toFixed(3)})`;
+          ctx.lineWidth = w * (1.58 + 0.42 * tight);
+          strokePoly(pts);
+        }
+
+        // 1B. Depth-Separated Projected Cast Shadow (separates & softens onto torso when rope hangs loose!)
+        const shPts = new Array(pts.length);
+        let maxSag = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const sg0 = Math.max(0, sags[i] || 0);
+          if (sg0 > maxSag) maxSag = sg0;
+          const offX = (isContact ? 0.55 : (0.75 + sg0 * 0.16)) * s * flipSign;
+          const offY = (isContact ? (0.95 + 1.15 * slack) : (1.35 + sg0 * 0.36)) * s;
+          shPts[i] = [pts[i][0] + offX, pts[i][1] + offY];
+        }
+        const shAlpha = isContact ? (0.28 + 0.08 * tight) : Math.max(0.11, 0.26 - maxSag * 0.0038);
+        ctx.strokeStyle = `rgba(18, 6, 12, ${(shAlpha * 0.48).toFixed(3)})`;
+        ctx.lineWidth = w * (1.35 + Math.min(0.55, maxSag * 0.015));
+        strokePoly(shPts);
+        ctx.strokeStyle = `rgba(18, 6, 12, ${shAlpha.toFixed(3)})`;
+        ctx.lineWidth = w * 0.92;
+        strokePoly(shPts);
+
+        // Build arc-length stations for interlocking 3D helical rope plies
+        let totalArc = 0;
+        for (let i = 1; i < pts.length; i++) {
+          totalArc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        }
+        if (totalArc < 0.5) return;
+
+        const plyStep = Math.max(1.85, w * 0.68);
+        const stations = [];
+        let carry = 0, acc = 0;
+        for (let i = 1; i < pts.length; i++) {
+          const x0 = pts[i - 1][0], y0 = pts[i - 1][1];
+          const dx = pts[i][0] - x0, dy = pts[i][1] - y0;
+          const segL = Math.hypot(dx, dy);
+          if (segL < 0.001) continue;
+          const ang = Math.atan2(dy, dx);
+          const tx = dx / segL, ty = dy / segL;
+          let d = carry;
+          while (d <= segL) {
+            const u = Math.min(1, (acc + d) / totalArc);
+            let rScale = 1.0, edgeDark = 0.0;
+            if (isWrap) {
+              // Cylindrical foreshortening & occlusion fade as rope wraps around behind limb/neck edge
+              const edgeDist = Math.min(u, 1 - u);
+              if (edgeDist < 0.17) {
+                const f = edgeDist / 0.17;
+                const curve = Math.sin(f * Math.PI * 0.5);
+                rScale = 0.54 + 0.46 * curve;
+                edgeDark = (1 - curve) * 0.65;
+              }
+            } else if (isTail && u > 0.84) {
+              rScale = 0.82 + 0.18 * ((1 - u) / 0.16);
+            }
+            stations.push({ x: x0 + tx * d, y: y0 + ty * d, ang, tx, ty, rScale, edgeDark, u });
+            d += plyStep;
+          }
+          carry = d - segL;
+          acc += segL;
+        }
+        // Always cap exact end if not wrap
+        if (stations.length === 0) return;
+
+        const inkPad = Math.max(0.75, 0.88 * s);
+        const twistTilt = 0.44 * flipSign;
+
+        // 2. Scalloped OVA Ink Silhouette Pass (union of tilted ply capsules forms real麻花 outer contour!)
+        ctx.fillStyle = pal.ink;
+        ctx.beginPath();
+        for (let k = 0; k < stations.length; k++) {
+          const st = stations[k];
+          const r = (w * 0.5) * st.rScale;
+          const rx = r * 1.32 + inkPad, ry = r * 0.98 + inkPad;
+          const a = st.ang + twistTilt;
+          ctx.moveTo(st.x + Math.cos(a) * rx, st.y + Math.sin(a) * rx);
+          ctx.ellipse(st.x, st.y, rx, ry, a, 0, Math.PI * 2);
+        }
+        ctx.fill();
+
+        // 3. Interlocking 3D Shaded Helical Plies (back-to-front overlap!)
+        for (let k = 0; k < stations.length; k++) {
+          const st = stations[k];
+          const r = (w * 0.5) * st.rScale;
+          const rx = r * 1.28, ry = r * 0.94;
+          const a = st.ang + twistTilt;
+
+          // Inter-ply tuck crease behind leading edge
+          if (k > 0) {
+            ctx.fillStyle = pal.deep;
+            ctx.beginPath();
+            ctx.ellipse(st.x - st.tx * plyStep * 0.26, st.y - st.ty * plyStep * 0.26, rx * 0.96, ry * 0.96, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Underside cylindrical shadow body
+          ctx.fillStyle = pal.shade;
+          ctx.beginPath();
+          ctx.ellipse(st.x, st.y + r * 0.14, rx, ry * 0.96, a, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Lit upper-mid braided ply core
+          ctx.fillStyle = pal.base;
+          ctx.beginPath();
+          ctx.ellipse(st.x, st.y - r * 0.08, rx * 0.94, ry * 0.82, a, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Cel-shaded specular fiber ridge on upper-left of each twist bead
+          if (st.edgeDark < 0.35) {
+            ctx.fillStyle = pal.hi;
+            ctx.beginPath();
+            ctx.ellipse(st.x - st.tx * r * 0.12, st.y - r * 0.30, rx * 0.58, Math.max(0.45, ry * 0.30), a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Limb wrap-around ambient occlusion darkening at silhouette edges
+          if (st.edgeDark > 0.05) {
+            ctx.fillStyle = `rgba(14, 6, 10, ${st.edgeDark.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.ellipse(st.x, st.y, rx * 1.02, ry * 1.02, a, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      };
+
+      // 3D Multi-Coil Cross-Lashed Shibari Knot
+      const drawKnot3D = (pt, scale = 1.0) => {
+        const [kx, ky] = pt;
+        const r = Math.max(2.6, 4.35 * s * Math.pow(thick, 0.88) * scale);
+        const inkPad = Math.max(0.8, 0.92 * s);
+        ctx.save();
+        // Contact AO shadow on skin
+        ctx.fillStyle = `rgba(18, 6, 12, ${(0.34 + 0.12 * tight).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.ellipse(kx + 0.5 * s * flipSign, ky + 1.5 * s, r * 1.32, r * 1.18, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Two plump vertical/diagonal under-wraps + one horizontal cinch wrap
+        const wraps = [
+          { dx: -r * 0.34, dy: 0, rx: r * 0.56, ry: r * 0.96, a: -0.22 * flipSign },
+          { dx:  r * 0.34, dy: 0, rx: r * 0.56, ry: r * 0.96, a:  0.22 * flipSign },
+          { dx: 0, dy: 0.05 * r,  rx: r * 1.02, ry: r * 0.52, a:  0.06 * flipSign },
+        ];
+        // Outer ink pass
+        ctx.fillStyle = pal.ink;
+        for (const w0 of wraps) {
+          ctx.beginPath();
+          ctx.ellipse(kx + w0.dx, ky + w0.dy, w0.rx + inkPad, w0.ry + inkPad, w0.a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Shaded coil bodies
+        for (const w0 of wraps) {
+          ctx.fillStyle = pal.deep;
+          ctx.beginPath();
+          ctx.ellipse(kx + w0.dx, ky + w0.dy, w0.rx, w0.ry, w0.a, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = pal.shade;
+          ctx.beginPath();
+          ctx.ellipse(kx + w0.dx, ky + w0.dy + r * 0.06, w0.rx * 0.94, w0.ry * 0.90, w0.a, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = pal.base;
+          ctx.beginPath();
+          ctx.ellipse(kx + w0.dx, ky + w0.dy - r * 0.07, w0.rx * 0.88, w0.ry * 0.76, w0.a, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = pal.hi;
+          ctx.beginPath();
+          ctx.ellipse(kx + w0.dx, ky + w0.dy - w0.ry * 0.34, w0.rx * 0.55, Math.max(0.5, w0.ry * 0.26), w0.a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      };
+
+      // Frayed Stopper-Knot Tassel Tip at the end of each swinging Verlet tail
+      const drawTailTip = (sPts) => {
+        const n = sPts.length;
+        if (n < 2) return;
+        const tip = sPts[n - 1], prev = sPts[n - 2];
+        const ang = Math.atan2(tip[1] - prev[1], tip[0] - prev[0]);
+        const tr = Math.max(1.8, 2.7 * s * Math.pow(thick, 0.85));
+        const len = (5.5 + 2.5 * thick) * s;
+
+        ctx.save();
+        // Splayed frayed hemp/silk tassel fibers swinging along tail tangent
+        ctx.lineCap = 'round';
+        for (const sp of [-0.32, 0, 0.32]) {
+          const fa = ang + sp;
+          const ex = tip[0] + Math.cos(fa) * len, ey = tip[1] + Math.sin(fa) * len;
+          ctx.strokeStyle = pal.ink;
+          ctx.lineWidth = Math.max(1.2, 1.8 * s * thick);
+          ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(ex, ey); ctx.stroke();
+          ctx.strokeStyle = sp === 0 ? pal.hi : pal.base;
+          ctx.lineWidth = Math.max(0.7, 1.05 * s * thick);
+          ctx.beginPath(); ctx.moveTo(tip[0], tip[1]); ctx.lineTo(ex, ey); ctx.stroke();
+        }
+        // Small figure-8 stopper knot bead
+        ctx.fillStyle = pal.ink;
+        ctx.beginPath(); ctx.arc(tip[0], tip[1], tr + 0.85 * s, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.shade;
+        ctx.beginPath(); ctx.arc(tip[0], tip[1] + 0.3 * s, tr, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.base;
+        ctx.beginPath(); ctx.arc(tip[0], tip[1] - 0.25 * s, tr * 0.86, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = pal.hi;
+        ctx.beginPath(); ctx.arc(tip[0] - 0.35 * s, tip[1] - tr * 0.38, tr * 0.38, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      };
+
+      const sampleQuadScreen = (p0, p1, p2, steps = 9) => {
+        const pts = [];
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps, inv = 1 - u;
+          const mx = inv * inv * p0[0] + 2 * inv * u * p1[0] + u * u * p2[0];
+          const my = inv * inv * p0[1] + 2 * inv * u * p1[1] + u * u * p2[1];
+          pts.push(ptBody(mx, my));
+        }
+        return pts;
+      };
+
+      const getSpanScreen = (key, fallbackA, fallbackCtrl, fallbackB) => {
+        const ch = ropeSim.spans[key];
+        if (!ch || ropeSim.pose !== state.pose) {
+          return { pts: sampleQuadScreen(fallbackA, fallbackCtrl, fallbackB, 8), sags: null };
+        }
+        const { N, xs, ys } = ch;
+        const pts = new Array(N), sags = new Array(N);
+        for (let i = 0; i < N; i++) {
+          const u = i / (N - 1);
+          const chordY = xs && (ys[0] * (1 - u) + ys[N - 1] * u);
+          sags[i] = Math.max(0, ys[i] - chordY);
+          pts[i] = m2s(xs[i], ys[i]);
+        }
+        return { pts, sags };
+      };
+
+      const drawVerletSpan = (key, fbA, fbC, fbB, opts) => {
+        const { pts, sags } = getSpanScreen(key, fbA, fbC, fbB);
+        drawRope3D(pts, sags, opts);
+      };
+
+      const drawVerletTail = (key, widthMul = 0.84) => {
+        const ch = ropeSim.tails[key];
+        if (!ch || ropeSim.pose !== state.pose) return;
+        const { N, xs, ys } = ch;
+        const pts = new Array(N), sags = new Array(N);
+        for (let i = 0; i < N; i++) {
+          pts[i] = m2s(xs[i], ys[i]);
+          sags[i] = (i / (N - 1)) * (6 + 14 * slack);
+        }
+        drawRope3D(pts, sags, { widthMul, isContact: false, isTail: true });
+        drawTailTip(pts);
+      };
+
+      const { cuffL, cuffR } = buildPoseRopeAnchors(rig, thick, slack, t);
+      const pairSep = 2.15 * Math.pow(thick, 0.82);
+
+      // A. Neck 3D Cylindrical Double Collar + Throat-to-Clavicle Double Cord (clipped behind detached head's chin!)
+      ctx.save();
+      if (state.layers.headLayer && rp.chinJaw) {
+        ctx.beginPath();
+        ctx.rect(0, 0, viewLayout.w, viewLayout.h);
+        const j0 = ptHead(rp.chinJaw[0][0], rp.chinJaw[0][1]);
+        ctx.moveTo(j0[0], j0[1]);
+        for (let k = 1; k < rp.chinJaw.length; k++) {
+          const jk = ptHead(rp.chinJaw[k][0], rp.chinJaw[k][1]);
+          ctx.lineTo(jk[0], jk[1]);
+        }
+        ctx.closePath();
+        ctx.clip('evenodd');
+      }
+      const [nL, nC, nR] = rp.neck;
+      const neckSlackDroop = slack * 6.0;
+      const neckCinchX = (1.0 - slack) * 0.9;
+      const throatSway = (ropeSim.spans.armTopL ? (ropeSim.spans.armTopL.xs[2] - (ropeSim.spans.armTopL.xs[0] * 0.75 + ropeSim.spans.armTopL.xs[8] * 0.25)) * 0.16 : 0);
+
+      for (const side of [-1, 1]) {
+        const sx0 = side * pairSep;
+        drawRope3D(
+          sampleQuadScreen(
+            [nC[0] + sx0, nC[1] + neckSlackDroop * 0.5],
+            [(nC[0] + rp.clav[0]) * 0.5 + sx0 * (1 + 0.35 * slack) + throatSway, (nC[1] + rp.clav[1]) * 0.5 + slack * 2.5],
+            [rp.clav[0] + sx0, rp.clav[1]],
+            8
+          ),
+          null,
+          { widthMul: 0.90, isContact: true }
+        );
+      }
+      const neckGap = 2.55 * Math.pow(thick, 0.85) * (0.94 + 0.16 * slack);
+      for (const mul of [-1, 1]) {
+        const dyOff = mul * neckGap;
+        drawRope3D(
+          sampleQuadScreen(
+            [nL[0] + neckCinchX, nL[1] + dyOff - 1.5],
+            [nC[0], nC[1] + dyOff + 4.2 + neckSlackDroop],
+            [nR[0] - neckCinchX, nR[1] + dyOff - 1.5],
+            10
+          ),
+          null,
+          { widthMul: 0.95, isWrap: true, isContact: true }
+        );
+      }
+      drawKnot3D(ptBody(nC[0], nC[1] + 0.8 + neckSlackDroop * 0.45), 0.96);
+      ctx.restore();
+
+      // B. Chest / Back Harness, Arm Cuffs, Verlet Suspended Catenaries & Free Pendulum Tails
+      ctx.save();
+
+      // 1. Free-air chest-to-arm catenary spans (drawn behind cuffs & chest knots so knots bind over them!)
+      if (rp.isBack) {
+        drawVerletSpan('armTopL', rp.clav,   rp.cTopL, cuffL.anchors[0], { widthMul: 0.92, isContact: false });
+        drawVerletSpan('armBotL', rp.outerL, rp.cBotL, cuffL.anchors[2], { widthMul: 0.90, isContact: false });
+        drawVerletSpan('armTopR', rp.clav,   rp.cTopR, cuffR.anchors[0], { widthMul: 0.92, isContact: false });
+        drawVerletSpan('armBotR', rp.under,  rp.cBotR, cuffR.anchors[2], { widthMul: 0.90, isContact: false });
+      } else {
+        drawVerletSpan('armTopL', rp.clav,   rp.cTopL, cuffL.anchors[0], { widthMul: 0.92, isContact: false });
+        drawVerletSpan('armBotL', rp.outerL, rp.cBotL, cuffL.anchors[2], { widthMul: 0.90, isContact: false });
+        drawVerletSpan('armTopR', rp.clav,   rp.cTopR, cuffR.anchors[0], { widthMul: 0.92, isContact: false });
+        drawVerletSpan('armBotR', rp.outerR, rp.cBotR, cuffR.anchors[2], { widthMul: 0.90, isContact: false });
+      }
+
+      // 2. Triple-coiled 3D Cylindrical Upper-Arm Rope Cuffs (with wrap-around foreshortening & skin cinch!)
+      for (const [c0, cm, c2] of cuffL.coils) {
+        drawRope3D(sampleQuadScreen(c0, cm, c2, 9), null, { widthMul: 0.94, isWrap: true, isContact: true });
+      }
+      for (const [c0, cm, c2] of cuffR.coils) {
+        drawRope3D(sampleQuadScreen(c0, cm, c2, 9), null, { widthMul: 0.94, isWrap: true, isContact: true });
+      }
+
+      // 3. Free-hanging pendulum tails at arm cuffs
+      drawVerletTail('cuffL', 0.80);
+      drawVerletTail('cuffR', 0.80);
+
+      if (rp.isBack) {
+        drawVerletSpan('ribTopR', rp.clav,  rp.ribTopR, rp.sideBustTop, { widthMul: 0.94, isContact: true, isWrap: true });
+        drawVerletSpan('ribBotR', rp.under, rp.ribBotR, rp.sideBustBot, { widthMul: 0.94, isContact: true, isWrap: true });
+        drawVerletSpan('ribTopL', rp.clav,  [332, 368], rp.outerL,      { widthMul: 0.92, isContact: true });
+        drawVerletSpan('ribBotL', rp.under, [330, 428], rp.outerL,      { widthMul: 0.92, isContact: true });
+
+        for (const side of [-1, 1]) {
+          const sx0 = side * pairSep;
+          drawRope3D(
+            sampleQuadScreen(
+              [rp.clav[0] + sx0, rp.clav[1]],
+              [(rp.clav[0] + rp.under[0]) * 0.5 + sx0 * (1 + 0.4 * slack) + throatSway, (rp.clav[1] + rp.under[1]) * 0.5],
+              [rp.under[0] + sx0, rp.under[1]],
+              9
+            ),
+            null,
+            { widthMul: 0.93, isContact: true }
+          );
+        }
+        drawVerletTail('centerL', 0.84);
+        drawVerletTail('centerR', 0.82);
+
+        drawKnot3D(ptBody(rp.clav[0], rp.clav[1]), 1.04);
+        drawKnot3D(ptBody(rp.under[0], rp.under[1]), 1.00);
+        drawKnot3D(ptBody(rp.outerL[0], rp.outerL[1]), 0.88);
+        drawKnot3D(ptBody(cuffL.anchors[1][0], cuffL.anchors[1][1]), 0.90);
+        drawKnot3D(ptBody(cuffR.anchors[1][0], cuffR.anchors[1][1]), 0.90);
+      } else {
+        // 3D Breast-Contour Arches & Under-Bust Cradles (tight = cinches bust curves; loose = drapes & jiggles!)
+        drawVerletSpan('topL',   rp.clav,  rp.topL,  rp.outerL, { widthMul: 0.96, isContact: true });
+        drawVerletSpan('topR',   rp.clav,  rp.topR,  rp.outerR, { widthMul: 0.96, isContact: true });
+        drawVerletSpan('botL',   rp.under, rp.botL,  rp.outerL, { widthMul: 0.96, isContact: true });
+        drawVerletSpan('botR',   rp.under, rp.botR,  rp.outerR, { widthMul: 0.96, isContact: true });
+        drawVerletSpan('cleavL', rp.cleav, [(rp.cleav[0] + rp.botL[0]) * 0.5, (rp.cleav[1] + rp.botL[1]) * 0.5 + 5], rp.outerL, { widthMul: 0.88, isContact: true });
+        drawVerletSpan('cleavR', rp.cleav, [(rp.cleav[0] + rp.botR[0]) * 0.5, (rp.cleav[1] + rp.botR[1]) * 0.5 + 5], rp.outerR, { widthMul: 0.88, isContact: true });
+
+        // Central sternum double vertical cord (sags slightly apart & sways when loose)
+        for (const side of [-1, 1]) {
+          const sx0 = side * pairSep;
+          drawRope3D(
+            sampleQuadScreen(
+              [rp.clav[0] + sx0, rp.clav[1]],
+              [rp.cleav[0] + sx0 * (1 + 0.55 * slack) + throatSway * 1.2, rp.cleav[1] + slack * 3.0],
+              [rp.under[0] + sx0 * 0.9, rp.under[1]],
+              10
+            ),
+            null,
+            { widthMul: 0.92, isContact: true }
+          );
+        }
+
+        // Twin free-hanging Verlet pendulum tails below chest knot
+        drawVerletTail('centerL', 0.85);
+        drawVerletTail('centerR', 0.82);
+
+        // 3D multi-coil binding knots at all junctions
+        drawKnot3D(ptBody(rp.clav[0], rp.clav[1]), 1.05);
+        drawKnot3D(ptBody(rp.cleav[0], rp.cleav[1]), 0.98);
+        drawKnot3D(ptBody(rp.under[0], rp.under[1]), 1.00);
+        drawKnot3D(ptBody(rp.outerL[0], rp.outerL[1]), 0.90);
+        drawKnot3D(ptBody(rp.outerR[0], rp.outerR[1]), 0.90);
+        drawKnot3D(ptBody(cuffL.anchors[1][0], cuffL.anchors[1][1]), 0.90);
+        drawKnot3D(ptBody(cuffR.anchors[1][0], cuffR.anchors[1][1]), 0.90);
+      }
+      ctx.restore();
+    }
+
     function drawAccessories(ctx, t) {
       if (!state.layers.accessories) return;
 
@@ -2436,250 +3215,9 @@
         ctx.restore();
       }
 
-      // 1b. Neck-Chest-Arm Braided Rope Harness (頸胸臂編織縛繩)
+      // 1b. 3D Braided Neck-Chest-Arm Rope Harness with Live Verlet Catenary & Pendulum Physics
       if (state.acc.rope && rig.rope && state.layers.torso) {
-        const rp = rig.rope;
-        const ROPE_PALETTES = {
-          hemp:     { ink: '#2a170b', base: '#c69863', shade: '#7a5028', hi: '#f0d7ae' },
-          crimson:  { ink: '#2a0610', base: '#be223d', shade: '#6b0d20', hi: '#f7889c' },
-          obsidian: { ink: '#0c0a10', base: '#383342', shade: '#1c1922', hi: '#7d748d' },
-        };
-        let pal = ROPE_PALETTES[state.ropeTone];
-        if (!pal) {
-          const lum = (sr * 0.3 + sg * 0.59 + sb * 0.11);
-          const br = lum > 185 ? Math.round(sr * 0.78) : Math.min(240, sr + 26);
-          const bg = lum > 185 ? Math.round(sg * 0.76) : Math.min(240, sg + 22);
-          const bb = lum > 185 ? Math.round(sb * 0.76) : Math.min(240, sb + 24);
-          pal = {
-            ink: `rgb(${Math.round(br * 0.22)}, ${Math.round(bg * 0.20)}, ${Math.round(bb * 0.24)})`,
-            base: `rgb(${br}, ${bg}, ${bb})`,
-            shade: `rgb(${Math.round(br * 0.55)}, ${Math.round(bg * 0.52)}, ${Math.round(bb * 0.56)})`,
-            hi: `rgb(${Math.min(255, Math.round((br + gr) * 0.55 + 35))}, ${Math.min(255, Math.round((bg + gg) * 0.55 + 35))}, ${Math.min(255, Math.round((bb + gb) * 0.55 + 35))})`,
-          };
-        }
-
-        const sampleQuadBody = (p0, p1, p2, steps = 14, sagPx = 0) => {
-          const pts = [];
-          for (let i = 0; i <= steps; i++) {
-            const u = i / steps, inv = 1 - u;
-            const mx = inv * inv * p0[0] + 2 * inv * u * p1[0] + u * u * p2[0];
-            const my = inv * inv * p0[1] + 2 * inv * u * p1[1] + u * u * p2[1] + Math.sin(u * Math.PI) * sagPx;
-            pts.push(ptBody(mx, my));
-          }
-          return pts;
-        };
-
-        const strokePolyline = (pts) => {
-          ctx.beginPath();
-          ctx.moveTo(pts[0][0], pts[0][1]);
-          for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-          ctx.stroke();
-        };
-
-        const drawBraidedStrand = (pts, widthFactor = 1.0) => {
-          if (!pts || pts.length < 2) return;
-          const w = Math.max(2.0, 3.85 * s * widthFactor);
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-
-          // Soft skin-contact shadow
-          ctx.save();
-          ctx.translate(0, 1.35 * s);
-          ctx.strokeStyle = 'rgba(20, 8, 12, 0.34)';
-          ctx.lineWidth = w + 1.8 * s;
-          strokePolyline(pts);
-          ctx.restore();
-
-          // OVA dark ink outline
-          ctx.strokeStyle = pal.ink;
-          ctx.lineWidth = w + 1.65 * s;
-          strokePolyline(pts);
-
-          // Braided cord core
-          ctx.strokeStyle = pal.base;
-          ctx.lineWidth = w;
-          strokePolyline(pts);
-
-          // Diagonal 3-ply twisted grooves & cel fiber highlights
-          const pitch = Math.max(2.8, 4.1 * s * widthFactor);
-          const halfW = w * 0.46;
-          let carry = pitch * 0.5;
-          for (let i = 1; i < pts.length; i++) {
-            const x0 = pts[i - 1][0], y0 = pts[i - 1][1];
-            const dx = pts[i][0] - x0, dy = pts[i][1] - y0;
-            const segLen = Math.hypot(dx, dy);
-            if (segLen < 0.001) continue;
-            const tx = dx / segLen, ty = dy / segLen;
-            const nx = -ty, ny = tx;
-            let d = carry;
-            while (d <= segLen) {
-              const px = x0 + tx * d, py = y0 + ty * d;
-              ctx.strokeStyle = pal.shade;
-              ctx.lineWidth = Math.max(0.85, 1.15 * s * widthFactor);
-              ctx.beginPath();
-              ctx.moveTo(px - tx * halfW * 0.85 - nx * halfW, py - ty * halfW * 0.85 - ny * halfW);
-              ctx.lineTo(px + tx * halfW * 0.85 + nx * halfW, py + ty * halfW * 0.85 + ny * halfW);
-              ctx.stroke();
-
-              ctx.strokeStyle = pal.hi;
-              ctx.lineWidth = Math.max(0.75, 0.95 * s * widthFactor);
-              ctx.beginPath();
-              ctx.moveTo(px - tx * pitch * 0.36 - nx * halfW * 0.35, py - ty * pitch * 0.36 - ny * halfW * 0.35);
-              ctx.lineTo(px - tx * pitch * 0.06 + nx * halfW * 0.25, py - ty * pitch * 0.06 + ny * halfW * 0.25);
-              ctx.stroke();
-              d += pitch;
-            }
-            carry = d - segLen;
-          }
-        };
-
-        const drawRopeKnot = (pt, scale = 1.0) => {
-          const [kx, ky] = pt;
-          const r = Math.max(2.6, 4.4 * s * scale);
-          ctx.save();
-          ctx.lineCap = 'round';
-          // Contact shadow
-          ctx.fillStyle = 'rgba(18, 6, 10, 0.38)';
-          ctx.beginPath();
-          ctx.arc(kx, ky + 1.4 * s, r * 1.18, 0, Math.PI * 2);
-          ctx.fill();
-          // Cross-lashed double loop knot
-          for (const ang of [-0.58, 0.58]) {
-            const ca = Math.cos(ang), sa = Math.sin(ang);
-            ctx.strokeStyle = pal.ink;
-            ctx.lineWidth = r * 1.15 + 1.5 * s;
-            ctx.beginPath();
-            ctx.moveTo(kx - ca * r * 0.92, ky - sa * r * 0.92);
-            ctx.lineTo(kx + ca * r * 0.92, ky + sa * r * 0.92);
-            ctx.stroke();
-
-            ctx.strokeStyle = pal.base;
-            ctx.lineWidth = r * 1.05;
-            ctx.beginPath();
-            ctx.moveTo(kx - ca * r * 0.88, ky - sa * r * 0.88);
-            ctx.lineTo(kx + ca * r * 0.88, ky + sa * r * 0.88);
-            ctx.stroke();
-
-            ctx.strokeStyle = pal.hi;
-            ctx.lineWidth = Math.max(0.9, 1.15 * s * scale);
-            ctx.beginPath();
-            ctx.moveTo(kx - ca * r * 0.45, ky - sa * r * 0.45 - 0.6 * s);
-            ctx.lineTo(kx + ca * r * 0.35, ky + sa * r * 0.35 - 0.6 * s);
-            ctx.stroke();
-          }
-          ctx.restore();
-        };
-
-        // Helper for triple-coiled upper-arm rope cuff
-        const drawArmCuff = (seg) => {
-          const [inP, outP] = seg;
-          const dx = outP[0] - inP[0], dy = outP[1] - inP[1];
-          const len = Math.hypot(dx, dy) || 1;
-          // Unit vector along the arm (perpendicular to cuff width, pointing downward along arm)
-          let ax = -dy / len, ay = dx / len;
-          if (ay < 0) { ax = -ax; ay = -ay; }
-          const mid = [(inP[0] + outP[0]) * 0.5 + ax * 2.5, (inP[1] + outP[1]) * 0.5 + ay * 2.5];
-          const anchors = [];
-          for (const off of [-5.2, 0, 5.2]) {
-            const p0 = [inP[0] + ax * off, inP[1] + ay * off];
-            const pm = [mid[0] + ax * off, mid[1] + ay * off];
-            const p2 = [outP[0] + ax * off, outP[1] + ay * off];
-            drawBraidedStrand(sampleQuadBody(p0, pm, p2, 10), 0.94);
-            anchors.push(p0);
-          }
-          return anchors; // [topInner, midInner, botInner] in master coords
-        };
-
-        const sagWave = (Math.sin(t * 2.5) * 1.8 * phys + Math.abs(wind) * 2.8 + state.phys.bounceY * 18);
-
-        // A. Neck Double Collar + Throat-to-Clavicle Cord (clipped behind detached head's chin!)
-        ctx.save();
-        if (state.layers.headLayer && rp.chinJaw) {
-          ctx.beginPath();
-          ctx.rect(0, 0, viewLayout.w, viewLayout.h);
-          const j0 = ptHead(rp.chinJaw[0][0], rp.chinJaw[0][1]);
-          ctx.moveTo(j0[0], j0[1]);
-          for (let k = 1; k < rp.chinJaw.length; k++) {
-            const jk = ptHead(rp.chinJaw[k][0], rp.chinJaw[k][1]);
-            ctx.lineTo(jk[0], jk[1]);
-          }
-          ctx.closePath();
-          ctx.clip('evenodd');
-        }
-        const [nL, nC, nR] = rp.neck;
-        // Vertical throat/nape double cord down to clavicle/scapula knot
-        drawBraidedStrand(sampleQuadBody([nC[0] - 2.1, nC[1]], [(nC[0] + rp.clav[0]) * 0.5 - 2.1, (nC[1] + rp.clav[1]) * 0.5], [rp.clav[0] - 2.0, rp.clav[1]], 10), 0.90);
-        drawBraidedStrand(sampleQuadBody([nC[0] + 2.1, nC[1]], [(nC[0] + rp.clav[0]) * 0.5 + 2.1, (nC[1] + rp.clav[1]) * 0.5], [rp.clav[0] + 2.0, rp.clav[1]], 10), 0.90);
-        // Double neck collar coils
-        for (const dyOff of [-2.5, 2.5]) {
-          drawBraidedStrand(sampleQuadBody([nL[0], nL[1] + dyOff], [nC[0], nC[1] + dyOff + 3.0], [nR[0], nR[1] + dyOff], 12), 0.95);
-        }
-        drawRopeKnot(ptBody(nC[0], nC[1] + 0.5), 0.95);
-        ctx.restore();
-
-        // B. Chest / Back Harness & Extending Arm Cords
-        ctx.save();
-        const armAnchL = drawArmCuff(rp.armL);
-        const armAnchR = drawArmCuff(rp.armR);
-
-        if (rp.isBack) {
-          // 3/4 Back Harness: spine vertical double cord + ribcage wraps + scapula-to-arm cords
-          drawBraidedStrand(sampleQuadBody([rp.clav[0] - 2.0, rp.clav[1]], [(rp.clav[0] + rp.under[0]) * 0.5 - 2.0, (rp.clav[1] + rp.under[1]) * 0.5], [rp.under[0] - 2.0, rp.under[1]], 12), 0.94);
-          drawBraidedStrand(sampleQuadBody([rp.clav[0] + 2.0, rp.clav[1]], [(rp.clav[0] + rp.under[0]) * 0.5 + 2.0, (rp.clav[1] + rp.under[1]) * 0.5], [rp.under[0] + 2.0, rp.under[1]], 12), 0.94);
-          // Ribcage wraps toward visible right side-bust and left back
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.ribTopR, rp.sideBustTop, 12), 0.94);
-          drawBraidedStrand(sampleQuadBody(rp.under, rp.ribBotR, rp.sideBustBot, 12), 0.94);
-          drawBraidedStrand(sampleQuadBody(rp.clav, [332, 368], rp.outerL, 10), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.under, [330, 428], rp.outerL, 10), 0.92);
-          // Extending cords to both upper-arm cuffs
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopL, armAnchL[0], 12, 3.0 + sagWave), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.outerL, rp.cBotL, armAnchL[2], 12, 4.0 + sagWave), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopR, armAnchR[0], 12, 3.0 + sagWave), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.under, rp.cBotR, armAnchR[2], 12, 4.0 + sagWave), 0.92);
-          // Tail & knots
-          const tailSway = state.phys.tasselX * 14 + wind * 8;
-          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] + tailSway * 0.4, rp.under[1] + 13], [rp.under[0] + tailSway, rp.under[1] + 25], 8), 0.84);
-          drawRopeKnot(ptBody(rp.clav[0], rp.clav[1]), 1.02);
-          drawRopeKnot(ptBody(rp.under[0], rp.under[1]), 0.98);
-          drawRopeKnot(ptBody(armAnchL[1][0], armAnchL[1][1]), 0.88);
-          drawRopeKnot(ptBody(armAnchR[1][0], armAnchR[1][1]), 0.88);
-        } else {
-          // Front / 3/4-Front Shibari Chest Cradle + Chest-to-Arm Extending Strands
-          // Extending strands from collarbone knot & outer chest anchors out to both upper-arm cuffs
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopL, armAnchL[0], 14, 3.2 + sagWave), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.outerL, rp.cBotL, armAnchL[2], 12, 4.5 + sagWave), 0.90);
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.cTopR, armAnchR[0], 14, 3.2 + sagWave), 0.92);
-          drawBraidedStrand(sampleQuadBody(rp.outerR, rp.cBotR, armAnchR[2], 12, 4.5 + sagWave), 0.90);
-
-          // Upper-bust arches (collarbone knot -> over top of left & right breast -> outer chest anchors)
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.topL, rp.outerL, 14), 0.96);
-          drawBraidedStrand(sampleQuadBody(rp.clav, rp.topR, rp.outerR, 14), 0.96);
-
-          // Under-bust cradle arches (under-bust knot -> beneath left & right breast -> outer chest anchors)
-          drawBraidedStrand(sampleQuadBody(rp.under, rp.botL, rp.outerL, 14), 0.96);
-          drawBraidedStrand(sampleQuadBody(rp.under, rp.botR, rp.outerR, 14), 0.96);
-
-          // Inner cleavage V-cradle tying cleavage center to outer breast anchors
-          drawBraidedStrand(sampleQuadBody(rp.cleav, [(rp.cleav[0] + rp.botL[0]) * 0.5, (rp.cleav[1] + rp.botL[1]) * 0.5 + 4], rp.outerL, 12), 0.88);
-          drawBraidedStrand(sampleQuadBody(rp.cleav, [(rp.cleav[0] + rp.botR[0]) * 0.5, (rp.cleav[1] + rp.botR[1]) * 0.5 + 4], rp.outerR, 12), 0.88);
-
-          // Central sternum double vertical column (clav -> cleav -> under) + swaying knot tail
-          drawBraidedStrand(sampleQuadBody([rp.clav[0] - 2.0, rp.clav[1]], [rp.cleav[0] - 2.0, rp.cleav[1]], [rp.under[0] - 1.8, rp.under[1]], 12), 0.92);
-          drawBraidedStrand(sampleQuadBody([rp.clav[0] + 2.0, rp.clav[1]], [rp.cleav[0] + 2.0, rp.cleav[1]], [rp.under[0] + 1.8, rp.under[1]], 12), 0.92);
-          const tailSway = state.phys.tasselX * 14 + wind * 8;
-          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] - 3 + tailSway * 0.4, rp.under[1] + 12], [rp.under[0] - 5 + tailSway, rp.under[1] + 23], 7), 0.82);
-          drawBraidedStrand(sampleQuadBody(rp.under, [rp.under[0] + 3 + tailSway * 0.4, rp.under[1] + 11], [rp.under[0] + 6 + tailSway, rp.under[1] + 20], 7), 0.82);
-
-          // Lashing knots at every anatomical junction
-          drawRopeKnot(ptBody(rp.clav[0], rp.clav[1]), 1.04);
-          drawRopeKnot(ptBody(rp.cleav[0], rp.cleav[1]), 0.98);
-          drawRopeKnot(ptBody(rp.under[0], rp.under[1]), 0.98);
-          drawRopeKnot(ptBody(rp.outerL[0], rp.outerL[1]), 0.88);
-          drawRopeKnot(ptBody(rp.outerR[0], rp.outerR[1]), 0.88);
-          drawRopeKnot(ptBody(armAnchL[1][0], armAnchL[1][1]), 0.88);
-          drawRopeKnot(ptBody(armAnchR[1][0], armAnchR[1][1]), 0.88);
-        }
-        ctx.restore();
+        drawPhysicalRopeHarness(ctx, rig, meta, s, flipSign, ptBody, ptHead, t);
       }
 
       // 2. Forehead Maang Tikka (attached to Detached Head!)
@@ -3162,6 +3700,7 @@
       const skirtTarget = -dBodyX * 0.01 - (L.bodyZ / 10) * 0.3 + (P.wind + mWind) * 0.35;
       ph.skirtVX += ((skirtTarget - ph.skirtX) * 34 - 6.4 * ph.skirtVX) * dt;
       ph.skirtX = Math.max(-0.6, Math.min(0.6, ph.skirtX + ph.skirtVX * dt));
+      stepRopePhysics(dt, t, dBodyX, dFaceX, P.wind + mWind);
 
       const camLerp = Math.min(1, dt * 10);
       state.zoom += (state.targetZoom - state.zoom) * camLerp;
@@ -3310,6 +3849,7 @@
         counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${OUTFIT_ORDER.length} 套獨立造型`;
       }
       state.phys.bounceVY = -0.08;
+      ropeSim.impulseY -= 260; ropeSim.impulseX += (Math.random() - 0.5) * 320;
       if (state.stock && state.stock.auto && STOCK_PAIRING[outfitKey]) {
         const [c, st, o] = STOCK_PAIRING[outfitKey];
         applyStocking(c, st, o, true);
@@ -3442,6 +3982,7 @@
         state.mirror = !state.mirror;
         mirrorBtn.setAttribute('aria-pressed', String(state.mirror));
         state.phys.bounceVY = -0.09;
+        ropeSim.impulseX += (state.mirror ? -420 : 420);
         updateStageStatus();
       });
 
@@ -3551,6 +4092,8 @@
         state.params.wind = 0.15;
         state.params.diamondGlow = 1.0;
         state.params.silkGlow = 0.40;
+        state.params.ropeThick = 1.00;
+        state.params.ropeTight = 0.45;
         state.pointer.targetFaceX = 0;
         state.pointer.targetFaceY = 0;
         state.pointer.targetFaceZ = 0;
@@ -3652,6 +4195,7 @@
         if (state.pointer.leftDown && dist < 8) {
           state.phys.bounceVY = -0.14;
           state.phys.chestVY -= 0.08;
+          ropeSim.impulseY -= 380; ropeSim.impulseX += (Math.random() - 0.5) * 360;
           const rect = stageEl.getBoundingClientRect();
           state.bursts.push({
             x: e.clientX - rect.left,
@@ -3722,22 +4266,36 @@
       if (p) applyStocking(p[0], p[1], p[2], true); else applyStocking(null, null, null, true);
     })();
 
-    // ---- Rope Harness Tone UI wiring
+    // ---- Rope Harness Tone, Thickness & Tightness UI wiring
     (function initRopeUI() {
+      const panel = document.getElementById('rope-panel');
       const box = document.getElementById('rope-tones');
       const chk = document.getElementById('acc-rope-chk');
-      if (!box || !chk) return;
-      const syncDim = () => { box.style.opacity = state.acc.rope ? '1' : '0.4'; };
+      if (!panel || !box || !chk) return;
+      const syncDim = () => { panel.style.opacity = state.acc.rope ? '1' : '0.4'; };
+      const ensureOn = () => {
+        if (!state.acc.rope) {
+          state.acc.rope = true;
+          chk.checked = true;
+          syncDim();
+        }
+      };
       chk.addEventListener('change', syncDim);
       box.querySelectorAll('button[data-rope-tone]').forEach(btn => {
         btn.addEventListener('click', () => {
           state.ropeTone = btn.dataset.ropeTone;
-          state.acc.rope = true;
-          chk.checked = true;
-          syncDim();
+          ensureOn();
           box.querySelectorAll('button[data-rope-tone]').forEach(b => {
             b.setAttribute('aria-pressed', String(b === btn));
           });
+        });
+      });
+      ['sl-ropeThick', 'sl-ropeTight'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', () => {
+          ensureOn();
+          // Small gentle micro-impulse so sliding tightness gives tactile rope settle feedback
+          if (id === 'sl-ropeTight') ropeSim.impulseY += 45;
         });
       });
       syncDim();
